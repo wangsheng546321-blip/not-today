@@ -1,0 +1,658 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>男士旅行包推荐指南 | 大容量·电脑包·高性价比</title>
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <style>
+    :root {
+      --ink: #e8edf2; --muted: #8a96a8; --paper: #0b0e14; --panel: #11161f;
+      --surface: #161c27; --gold: #ffb347; --gold-dim: #8a6d2b; --orange: #ff6b35;
+      --cyan: #00d4ff; --cyan-dim: #006688; --red: #ff3355; --green: #00e676;
+      --purple: #b388ff; --pink: #ff6b9d;
+      --shadow: 0 8px 32px rgba(0,0,0,0.5);
+      --glow-gold: 0 0 30px rgba(255,179,71,0.15); --glow-cyan: 0 0 30px rgba(0,212,255,0.1);
+      --radius: 12px; --radius-lg: 20px; --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink);
+      font-family: "Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;
+      background: var(--paper); overflow-x: hidden; line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    h1,h2,h3,h4,p { margin: 0; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: var(--gold); color: var(--paper); }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--paper); }
+    ::-webkit-scrollbar-thumb { background: var(--surface); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 80px 0; }
+
+    .hero {
+      position: relative; min-height: 92vh;
+      display: flex; align-items: center; overflow: hidden;
+      padding: 120px 0 60px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=2000&q=85') center 40%/cover;
+      transform: scale(1.05);
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg,rgba(11,14,20,.92) 0%,rgba(11,14,20,.6) 50%,rgba(11,14,20,.8) 100%);
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg,var(--gold),var(--orange),var(--cyan),var(--purple));
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 800px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 999px;
+      background: rgba(255,179,71,.12); border: 1px solid rgba(255,179,71,.25);
+      color: var(--gold); font-size: .8rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 24px;
+    }
+    .hero h1 { font-size: clamp(2.6rem,6vw,4.2rem); font-weight: 900; line-height: 1.1; margin-bottom: 20px; }
+    .hero h1 span { background: linear-gradient(135deg,#fff 0%,var(--gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero p { font-size: 1.1rem; color: var(--muted); max-width: 600px; line-height: 1.8; }
+    .hero-stats { display: flex; gap: 36px; margin-top: 36px; flex-wrap: wrap; }
+    .hero-stat { text-align: center; }
+    .hero-stat-num { font-size: 1.8rem; font-weight: 900; color: var(--gold); }
+    .hero-stat-label { font-size: .78rem; color: var(--muted); margin-top: 4px; }
+
+    .section-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 14px; border-radius: 999px;
+      background: rgba(255,179,71,.08); border: 1px solid rgba(255,179,71,.15);
+      color: var(--gold); font-size: .72rem; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    .section-title { font-size: clamp(1.6rem,3vw,2.4rem); font-weight: 900; margin-bottom: 16px; }
+    .section-sub { color: var(--muted); font-size: 1rem; max-width: 600px; line-height: 1.8; }
+
+    .criteria-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 16px; margin-top: 40px; }
+    .criteria-card {
+      padding: 28px 24px; border-radius: var(--radius);
+      background: var(--panel); border: 1px solid rgba(255,255,255,.04);
+      transition: var(--transition);
+    }
+    .criteria-card:hover { border-color: rgba(255,179,71,.15); box-shadow: var(--glow-gold); transform: translateY(-2px); }
+    .criteria-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; margin-bottom: 14px; }
+    .criteria-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+    .criteria-card p { font-size: .84rem; color: var(--muted); line-height: 1.7; }
+
+    .product-grid { display: grid; gap: 24px; margin-top: 48px; }
+    .product-card {
+      display: grid; grid-template-columns: 280px 1fr; gap: 0;
+      border-radius: var(--radius-lg); background: var(--panel);
+      border: 1px solid rgba(255,255,255,.04); overflow: hidden;
+      transition: var(--transition);
+    }
+    .product-card:hover { border-color: rgba(255,179,71,.12); box-shadow: var(--shadow); transform: translateY(-2px); }
+    .product-image {
+      position: relative; background: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px; min-height: 220px;
+    }
+    .product-image .img-emojis { font-size: 3rem; filter: grayscale(.2); }
+    .product-image .badge-rank {
+      position: absolute; top: 12px; left: 12px;
+      width: 32px; height: 32px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: .8rem; font-weight: 900;
+      background: var(--gold); color: var(--paper);
+      box-shadow: 0 0 20px rgba(255,179,71,.3);
+    }
+    .product-info { padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; }
+    .product-brand {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .72rem; font-weight: 800; letter-spacing: 1px;
+      color: var(--cyan); text-transform: uppercase;
+    }
+    .product-name { font-size: 1.15rem; font-weight: 800; line-height: 1.4; }
+    .product-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .product-tag {
+      padding: 2px 10px; border-radius: 999px;
+      font-size: .72rem; font-weight: 700;
+      background: rgba(255,255,255,.04); color: var(--muted);
+    }
+    .product-tag.highlight { background: rgba(255,179,71,.12); color: var(--gold); }
+    .product-tag.tech { background: rgba(0,212,255,.1); color: var(--cyan); }
+    .product-tag.budget { background: rgba(0,230,118,.1); color: var(--green); }
+    .product-tag.premium { background: rgba(179,136,255,.1); color: var(--purple); }
+    .product-desc { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+    .product-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 8px; padding: 12px 0; }
+    .product-spec { display: flex; align-items: center; gap: 8px; font-size: .82rem; color: var(--muted); }
+    .product-spec strong { color: var(--ink); font-weight: 700; }
+    .product-price { font-size: 1.4rem; font-weight: 900; color: var(--orange); }
+    .product-price .currency { font-size: .9rem; }
+    .product-price .range { font-size: .82rem; color: var(--muted); font-weight: 400; }
+    .product-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 20px; border-radius: 999px;
+      font-size: .82rem; font-weight: 700;
+      border: none; cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-primary { background: linear-gradient(135deg,var(--gold),var(--orange)); color: var(--paper); box-shadow: 0 4px 16px rgba(255,179,71,.2); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(255,179,71,.3); }
+    .btn-secondary { background: rgba(255,255,255,.06); color: var(--ink); border: 1px solid rgba(255,255,255,.08); }
+    .btn-secondary:hover { background: rgba(255,255,255,.1); }
+    .btn-jd { background: linear-gradient(135deg,#e4393c,#c91623); color: #fff; box-shadow: 0 4px 16px rgba(228,57,60,.2); }
+    .btn-jd:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(228,57,60,.3); }
+    .btn-tmall { background: linear-gradient(135deg,#ff0036,#c40026); color: #fff; box-shadow: 0 4px 16px rgba(255,0,54,.2); }
+    .btn-tmall:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(255,0,54,.3); }
+
+    .table-wrap { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid rgba(255,255,255,.04); margin-top: 40px; }
+    table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    thead { background: var(--surface); }
+    th { padding: 14px 16px; text-align: left; font-weight: 800; font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
+    td { padding: 14px 16px; border-top: 1px solid rgba(255,255,255,.04); vertical-align: middle; }
+    tr:hover td { background: rgba(255,255,255,.02); }
+    td.product-cell { font-weight: 700; white-space: nowrap; }
+    .rating-cell { color: var(--gold); font-weight: 700; }
+    .price-cell { color: var(--orange); font-weight: 700; white-space: nowrap; }
+    .tag-cell { display: flex; flex-wrap: wrap; gap: 4px; }
+    .mini-tag { padding: 1px 8px; border-radius: 999px; font-size: .7rem; font-weight: 700; background: rgba(255,255,255,.04); color: var(--muted); white-space: nowrap; }
+
+    .scenario-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 20px; margin-top: 40px; }
+    .scenario-card { padding: 32px 28px; border-radius: var(--radius-lg); position: relative; overflow: hidden; }
+    .scenario-card::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+      background: linear-gradient(135deg,rgba(255,255,255,.06),transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+    .scenario-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 10px; }
+    .scenario-card p { font-size: .85rem; color: var(--muted); line-height: 1.7; margin-bottom: 12px; }
+    .scenario-card .rec-list span {
+      display: inline-block; padding: 2px 10px; margin: 2px 3px;
+      border-radius: 999px; font-weight: 700;
+      background: rgba(255,179,71,.1); color: var(--gold);
+    }
+
+    .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 16px; margin-top: 40px; }
+    .tip-card { padding: 24px; border-radius: var(--radius); background: var(--panel); border: 1px solid rgba(255,255,255,.04); display: flex; gap: 16px; align-items: flex-start; }
+    .tip-num { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: .8rem; font-weight: 900; background: var(--surface); border: 1px solid rgba(255,179,71,.2); color: var(--gold); }
+    .tip-card h4 { font-size: .95rem; font-weight: 700; margin-bottom: 6px; }
+    .tip-card p { font-size: .82rem; color: var(--muted); line-height: 1.7; }
+
+    .faq-list { max-width: 800px; margin: 32px auto 0; }
+    .faq-item { border-bottom: 1px solid rgba(255,255,255,.04); padding: 20px 0; }
+    .faq-q { font-weight: 700; font-size: 1rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .faq-q::after { content: '+'; font-size: 1.3rem; color: var(--muted); transition: transform .3s; }
+    .faq-q.open::after { transform: rotate(45deg); }
+    .faq-a { padding-top: 12px; font-size: .88rem; color: var(--muted); line-height: 1.8; display: none; }
+    .faq-a.show { display: block; }
+
+    .site-footer { padding: 40px 0; border-top: 1px solid rgba(255,255,255,.04); text-align: center; color: var(--muted); font-size: .82rem; }
+    .price-note { font-size: .78rem; color: var(--muted); background: var(--surface); padding: 12px 20px; border-radius: var(--radius); margin-top: 16px; border-left: 3px solid var(--gold-dim); }
+    .back-top { position: fixed; bottom: 32px; right: 32px; width: 44px; height: 44px; border-radius: 50%; background: var(--panel); border: 1px solid rgba(255,255,255,.1); color: var(--ink); display: grid; place-items: center; font-size: 1.2rem; cursor: pointer; transition: var(--transition); opacity: 0; pointer-events: none; z-index: 99; }
+    .back-top.visible { opacity: 1; pointer-events: auto; }
+    .back-top:hover { background: var(--surface); transform: translateY(-2px); }
+    .divider { height: 1px; background: linear-gradient(90deg,transparent,rgba(255,179,71,.2),transparent); margin: 0; }
+    .bg-glow-1 { background: radial-gradient(ellipse at 20% 50%, rgba(255,179,71,.04) 0%, transparent 60%); }
+    .bg-glow-2 { background: radial-gradient(ellipse at 80% 50%, rgba(0,212,255,.03) 0%, transparent 60%); }
+    .bg-glow-3 { background: radial-gradient(ellipse at 50% 0%, rgba(179,136,255,.03) 0%, transparent 60%); }
+
+    @media (max-width: 860px) {
+      .product-card { grid-template-columns: 1fr; }
+      .product-image { min-height: 160px; padding: 32px; }
+      .product-info { padding: 20px 24px; }
+      .hero { min-height: 80vh; padding-top: 100px; }
+    }
+    @media (max-width: 560px) {
+      .container { padding: 0 16px; }
+      .section { padding: 50px 0; }
+      .product-specs { grid-template-columns: 1fr; }
+      .criteria-grid,.scenario-grid,.tips-grid { grid-template-columns: 1fr; }
+      th,td { padding: 10px 8px; font-size: .75rem; }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎒</text></svg>">
+</head>
+<body>
+<nav style="position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;align-items:center;gap:12px;padding:8px 20px;border:1px solid rgba(255,255,255,0.08);background:rgba(11,14,20,0.85);backdrop-filter:blur(20px);border-radius:999px;font-size:0.88rem;font-weight:700;box-shadow:0 8px 32px rgba(0,0,0,0.6)">
+  <a href="index.html" style="color:var(--gold);text-decoration:none">&larr; CS2 传奇人物</a>
+  <span style="color:var(--muted)"> | </span>
+  <span style="color:var(--muted)">旅行包指南</span>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div class="hero-badge">🎒 2025 精选推荐</div>
+    <h1><span>男士旅行背包</span><br/>选购终极指南</h1>
+    <p>告别选择困难！我们从各大电商平台精挑细选出 15 款兼具旅行与通勤功能的大容量背包，既能陪你走遍天涯海角，也能轻松装下笔记本、外接键盘和鼠标，工作旅行两不误。</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">15</div><div class="hero-stat-label">精选背包</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">30L+</div><div class="hero-stat-label">超大容量</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">≥90%</div><div class="hero-stat-label">好评率</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">¥100-4500</div><div class="hero-stat-label">价格区间</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-glow-1" id="criteria">
+  <div class="container">
+    <div class="section-kicker">选购要点</div>
+    <h2 class="section-title">如何挑选一款好的旅行背包？</h2>
+    <p class="section-sub">在琳琅满目的产品中，抓住以下五个核心要素，就能快速锁定最适合你的那一款。</p>
+    <div class="criteria-grid">
+      <div class="criteria-card">
+        <div class="criteria-icon" style="background:rgba(255,179,71,.12);color:var(--gold)">📏</div>
+        <h3>容量与尺寸</h3>
+        <p>30-40L 是黄金容量：短途旅行够用，登机无需托运。日常通勤选 28-32L，长途旅行选 40L+。</p>
+      </div>
+      <div class="criteria-card">
+        <div class="criteria-icon" style="background:rgba(0,212,255,.1);color:var(--cyan)">💻</div>
+        <h3>电脑仓保护</h3>
+        <p>独立的加厚电脑仓是必须项，至少能容纳 15.6 英寸笔记本。外接键盘和鼠标需要额外收纳空间。</p>
+      </div>
+      <div class="criteria-card">
+        <div class="criteria-icon" style="background:rgba(0,230,118,.1);color:var(--green)">⚖️</div>
+        <h3>背负体验</h3>
+        <p>加厚肩带、透气背板、胸扣/腰带缺一不可。装满后背包重量会达到 5-10kg，好的背负系统能明显减轻疲劳。</p>
+      </div>
+      <div class="criteria-card">
+        <div class="criteria-icon" style="background:rgba(179,136,255,.1);color:var(--purple)">🔒</div>
+        <h3>收纳与安全</h3>
+        <p>多个分隔口袋、隐藏式防盗拉链、行李箱穿行带都是实用设计。有独立的鞋仓或湿物仓更佳。</p>
+      </div>
+      <div class="criteria-card">
+        <div class="criteria-icon" style="background:rgba(255,107,157,.1);color:var(--pink)">💰</div>
+        <h3>材质与耐用性</h3>
+        <p>优先选择尼龙或聚酯纤维面料，防水涂层是加分项。YKK 拉链和耐磨底部能显著延长使用寿命。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section bg-glow-2" id="products">
+  <div class="container">
+    <div class="section-kicker">产品推荐</div>
+    <h2 class="section-title">15 款高性价比旅行背包横评</h2>
+    <p class="section-sub">以下产品按价格从低到高排序，均来自京东/天猫官方旗舰店或知名品牌，好评率 90% 以上。</p>
+    <div class="price-note">⚠️ 价格为市场参考区间，实际售价会因促销活动有所浮动。点击下方按钮可查看实时价格。</div>
+    <div class="product-grid">
+      <!-- 1. 京东京造 -->
+      <div class="product-card">
+        <div class="product-image"><span class="badge-rank">1</span><span class="img-emojis">🎒💰</span></div>
+        <div class="product-info">
+          <div class="product-brand">京东京造</div>
+          <h3 class="product-name">京东京造 机能都市双肩包 30L</h3>
+          <div class="product-tags"><span class="product-tag budget">极致性价比</span><span class="product-tag">30L</span><span class="product-tag">防泼水</span></div>
+          <div class="product-price"><span class="currency">¥</span>149<span class="range"> - 199</span></div>
+          <p class="product-desc">京东自有品牌，性价比之王。30L 大容量、独立电脑仓可放 15.6 寸笔记本、多隔层收纳设计，日常通勤+短途旅行首选。</p>
+          <div class="product-specs"><span class="product-spec">📐 <strong>30L</strong></span><span class="product-spec">💻 <strong>15.6"</strong> 电脑仓</span><span class="product-spec">⭐ <strong>4.5★</strong></span><span class="product-spec">⚡ <strong>95%</strong> 好评</span></div>
+          <div class="product-actions">
+            <a href="https://www.jd.com/pinpai/10033953.html" target="_blank" rel="noopener" class="btn btn-jd">京东查看 →</a>
+            <a href="https://search.jd.com/Search?keyword=京东京造+机能双肩包+30L&enc=utf-8" target="_blank" rel="noopener" class="btn btn-secondary">搜索最新款</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 小米 -->
+      <div class="product-card">
+        <div class="product-image"><span class="badge-rank">2</span><span class="img-emojis">🎒📱</span></div>
+        <div class="product-info">
+          <div class="product-brand">小米</div>
+          <h3 class="product-name">小米 极简都市双肩包 2 代 30L</h3>
+          <div class="product-tags"><span class="product-tag budget">超高性价比</span><span class="product-tag">30L</span><span class="product-tag">简约设计</span></div>
+          <div class="product-price"><span class="currency">¥</span>129<span class="range"> - 169</span></div>
+          <p class="product-desc">小米生态链出品，极简外观+实用内部分隔。独立电脑仓、USB 充电口、防泼水面料，百元价位罕有对手。</p>
+          <div class="product-specs"><span class="product-spec">📐 <strong>30L</strong></span><span class="product-spec">💻 <strong>15.6"</strong> 电脑仓</span><span class="product-spec">⭐ <strong>4.5★</strong></span><span class="product-spec">⚡ <strong>94%</strong> 好评</span></div>
+          <div class="product-actions">
+            <a href="https://www.mi.com/shop?keyword=双肩包" target="_blank" rel="noopener" class="btn btn-primary">小米商城 →</a>
+            <a href="https://search.jd.com/Search?keyword=小米+极简都市双肩包&enc=utf-8" target="_blank" rel="noopener" class="btn btn-secondary">京东比价</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. SwissGear -->
+      <div class="product-card">
+        <div class="product-image"><span class="badge-rank">3</span><span class="img-emojis">🎒🏔️</span></div>
+        <div class="product-info">
+          <div class="product-brand">SwissGear / 瑞士军刀</div>
+          <h3 class="product-name">SwissGear Travel Gear 1900 电脑背包 34L</h3>
+          <div class="product-tags"><span class="product-tag budget">高性价比</span><span class="product-tag">34L</span><span class="product-tag">多隔层</span></div>
+          <div class="product-price"><span class="currency">¥</span>239<span class="range"> - 399</span></div>
+          <p class="product-desc">全球畅销的瑞士军刀背包。34L 大容量、独立 padded 电脑仓、超多收纳口袋。结实耐造，学生和上班族的经典之选。</p>
+          <div class="product-specs"><span class="product-spec">📐 <strong>34L</strong></span><span class="product-spec">💻 <strong>17"</strong> 电脑仓</span><span class="product-spec">⭐ <strong>4.5★</strong></span><span class="product-spec">⚡ <strong>92%</strong> 好评</span></div>
+          <div class="product-actions">
+            <a href="https://search.jd.com/Search?keyword=SwissGear+1900+双肩包&enc=utf-8" target="_blank" rel="noopener" class="btn btn-jd">京东查看 →</a>
+            <a href="https://www.taobao.com/list/item/瑞士军刀双肩包电脑包1900.htm" target="_blank" rel="noopener" class="btn btn-tmall">淘宝查看</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 地平线8号 -->
+      <div class="product-card">
+        <div class="product-image"><span class="badge-rank">4</span><span class="img-emojis">🎒🏢</span></div>
+        <div class="product-info">
+          <div class="product-brand">LEVEL8 / 地平线8号</div>
+          <h3 class="product-name">地平线8号 机能双肩包 36L</h3>
+          <div class="product-tags"><span class="product-tag budget">高性价比</span><span class="product-tag tech">通勤优选</span><span class="product-tag">36L</span></div>
+          <div class="product-price"><span class="currency">¥</span>299<span class="range"> - 499</span></div>
+          <p class="product-desc">罗永浩力荐的国货品牌。开口大、收纳分区合理、独立电脑仓+平板仓、背部隐藏拉链袋，商务通勤与旅行兼顾。</p>
+          <div class="product-specs"><span class="product-spec">📐 <strong>36L</strong></span><span class="product-spec">💻 <strong>16"</strong> 电脑仓</span><span class="product-spec">⭐ <strong>4.6★</strong></span><span class="product-spec">⚡ <strong>95%</strong> 好评</span></div>
+          <div class="product-actions">
+            <a href="https://search.jd.com/Search?keyword=地平线8号+双肩包+36L&enc=utf-8" target="_blank" rel="noopener" class="btn btn-jd">京东查看 →</a>
+            <a href="https://detail.tmall.com/search.htm?q=地平线8号+双肩包" target="_blank" rel="noopener" class="btn btn-tmall">天猫查看</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 北面 Surge -->
+      <div class="product-card">
+        <div class="product-image"><span class="badge-rank">5</span><span class="img-emojis">🎒🏃</span></div>
+        <div class="product-info">
+          <div class="product-brand">THE NORTH FACE / 北面</div>
+          <h3 class="product-name">The North Face Surge 31L 通勤背包</h3>
+          <div class="product-tags"><span class="product-tag highlight">经典爆款</span><span class="product-tag">31L</span><span class="product-tag">FlexVent背负</span></div>
+          <div class="product-price"><span class="currency">¥</span>538<span class="range"> - 798</span></div>
+          <p class="product-desc">北面常年畅销款。FlexVent 背负系统舒适透气、独立 padded 电脑仓可容纳 15 寸笔记本、多个整理口袋。日常通勤王者。</p>
+          <div class="product-specs"><span class="product-spec">📐 <strong>31L</strong></span><span class="product-spec">💻 <strong>15"</strong> 电脑仓</span><span class="product-spec">⭐ <strong>4.6★</strong></span><span class="product-spec">⚡ <strong>93%</strong> 好评</span></div>
+          <div class="product-actions">
+            <a href="https://search.jd.com/Search?keyword=北面+Surge+背包&enc=utf-8" target="_blank" rel="noopener" class="btn btn-jd">京东查看 →</a>
+            <a href="https://detail.tmall.com/search.htm?q=北面+Surge+双肩包" target="_blank" rel="noopener" class="btn btn-tmall">天猫查看</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Incase -->
+      <div class="product-card">
+        <div class="product-image"><span class="badge-rank">6</span><span class="img-emojis">🎒🌲</span></div>
+        <div class="product-info">
+          <div class="product-brand">INCASE</div>
+          <h3 class="product-name">Incase EO Travel Backpack 32L</h3>
+          <div class="product-tags"><span class="product-tag tech">苹果官方推荐</span><span class="product-tag">32L</span><span class="product-tag">极简设计</span></div>
+          <div class="product-price"><span class="currency">¥</span>699<span class="range"> - 999</span></div>
+          <p class="product-desc">Apple Store 在售品牌，专为 MacBook 优化。32L 容量、独立 padded 电脑仓、羊毛内衬保护设备、简约高级质感。</p>
+          <div class="product-specs"><span class="product-spec">📐 <strong>32L</strong></span><span class="product-spec">💻 <strong>16" MacBook</strong></span><span class="product-spec">⭐ <strong>4.6★</strong></span><span class="product-spec">⚡ <strong>94%</strong> 好评</span></div>
+          <div class="product-actions">
+            <a href="https://mall.jd.com/index-1000411427.html" target="_blank" rel="noopener" class="btn btn-jd">京东旗舰店 →</a>
+            <a href="https://mall.jd.com/index-11850587.html" target="_blank" rel="noopener" class="btn btn-secondary">京东自营</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. 新秀丽 -->
+      <div class="product-card">
+        <div class="product-image"><span class="badge-rank">7</span><span class="img-emojis">🎒🧳</span></div>
+        <div class="product-info">
+          <div class="product-brand">Samsonite / 新秀丽</div>
+          <h3 class="product-name">新秀丽 Tectonic 2 双肩包 33L</h3>
+          <div class="product-tags"><span class="product-tag">商务出行</span><span class="product-tag">33L</span><span class="product-tag">行李箱套装</span></div>
+          <div class="product-price"><span class="currency">¥</span>629<span class="range"> - 899</span></div>
+          <p class="product-desc">全球箱包领导品牌。商务风格、加厚电脑仓、行李箱套挂设计、耐磨防泼水面料。出差公务的稳妥之选。</p>
+          <div class="product-specs"><span class="product-spec">📐 <strong>33L</strong></span><span class="product-spec">💻 <strong>15.6"</strong> 电脑仓</span><span class="product-spec">⭐ <strong>4.5★</strong></span><span class="product-spec">⚡ <strong>92%</strong> 好评</span></div>
+          <div class="product-actions">
+            <a href="https://search.jd.com/Search?keyword=新秀丽+Tectonic+双肩包&enc=utf-8" target="_blank" rel="noopener" class="btn btn-jd">京东查看 →</a>
+            <a href="https://detail.tmall.com/search.htm?q=新秀丽+双肩包+电脑" target="_blank" rel="noopener" class="btn btn-tmall">天猫查看</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Patagonia -->
+      <div class="product-card">
+        <div class="product-image"><span class="badge-rank">8</span><span class="img-emojis">🎒🌍</span></div>
+        <div class="product-info">
+          <div class="product-brand">Patagonia / 巴塔哥尼亚</div>
+          <h3 class="product-name">Patagonia Black Hole Pack 32L</h3>
+          <div class="product-tags"><span class="product-tag highlight">环保耐用</span><span class="product-tag">32L</span><span class="product-tag">防水</span></div>
+          <div class="product-price"><span class="currency">¥</span>899<span class="range"> - 1299</span></div>
+          <p class="product-desc">户外环保品牌标杆。采用 100% 再生聚酯纤维、超耐磨 Black Hole 防水面料、极简桶形设计。一包走天下的硬核之选。</p>
+          <div class="product-specs"><span class="product-spec">📐 <strong>32L</strong></span><span class="product-spec">💻 <strong>15"</strong> 电脑仓</span><span class="product-spec">⭐ <strong>4.7★</strong></span><span class="product-spec">⚡ <strong>96%</strong> 好评</span></div>
+          <div class="product-actions">
+            <a href="https://search.jd.com/Search?keyword=Patagonia+Black+Hole+背包&enc=utf-8" target="_blank" rel="noopener" class="btn btn-jd">京东查看 →</a>
+            <a href="https://www.taobao.com/list/item/patagonia-black-hole-pack.htm" target="_blank" rel="noopener" class="btn btn-tmall">淘宝查看</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. Thule -->
+      <div class="product-card">
+        <div class="product-image"><span class="badge-rank">9</span><span class="img-emojis">🎒🚗</span></div>
+        <div class="product-info">
+          <div class="product-brand">THULE / 拓乐</div>
+          <h3 class="product-name">Thule Subterra 34L 商务旅行背包</h3>
+          <div class="product-tags"><span class="product-tag tech">北欧设计</span><span class="product-tag">34L</span><span class="product-tag">SafeZone</span></div>
+          <div class="product-price"><span class="currency">¥</span>999<span class="range"> - 1399</span></div>
+          <p class="product-desc">瑞典顶级户外品牌。SafeZone 安全收纳仓可放眼镜/手机、独立电脑仓+平板仓、透气背负。商务出行的理想搭档。</p>
+          <div class="product-specs"><span class="product-spec">📐 <strong>34L</strong></span><span class="product-spec">💻 <strong>15.6"</strong> 电脑仓</span><span class="product-spec">⭐ <strong>4.5★</strong></span><span class="product-spec">⚡ <strong>93%</strong> 好评</span></div>
+          <div class="product-actions">
+            <a href="https://mall.jd.com/index-13756041.html" target="_blank" rel="noopener" class="btn btn-jd">京东旗舰店 →</a>
+            <a href="https://search.jd.com/Search?keyword=Thule+Subterra+34L&enc=utf-8" target="_blank" rel="noopener" class="btn btn-secondary">搜索产品</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. OSPREY Farpoint 40 -->
+      <div class="product-card">
+        <div class="product-image"><span class="badge-rank">10</span><span class="img-emojis">🎒🎒</span></div>
+        <div class="product-info">
+          <div class="product-brand">OSPREY</div>
+          <h3 class="product-name">OSPREY Farpoint 40 旅行背包</h3>
+          <div class="product-tags"><span class="product-tag highlight">爆款旅行</span><span class="product-tag">40L</span><span class="product-tag">登机尺寸</span><span class="product-tag">减负背负</span></div>
+          <div class="product-price"><span class="currency">¥</span>1099<span class="range"> - 1499</span></div>
+          <p class="product-desc">全球最畅销的旅行背包之一。40L 黄金容量符合登机规定、AirSpeed 减负背负系统、可收纳肩带/腰带、独立电脑仓。长途旅行王者。</p>
+          <div class="product-specs"><span class="product-spec">📐 <strong>40L</strong></span><span class="product-spec">💻 <strong>15"</strong> 电脑仓</span><span class="product-spec">⭐ <strong>4.7★</strong></span><span class="product-spec">⚡ <strong>95%</strong> 好评</span></div>
+          <div class="product-actions">
+            <a href="https://mall.jd.com/index-1000225421.html" target="_blank" rel="noopener" class="btn btn-jd">京东旗舰店 →</a>
+            <a href="https://search.jd.com/Search?keyword=OSPREY+Farpoint+40&enc=utf-8" target="_blank" rel="noopener" class="btn btn-secondary">搜索比价</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. OSPREY Porter 46 -->
+      <div class="product-card">
+        <div class="product-image"><span class="badge-rank">11</span><span class="img-emojis">🎒⛺</span></div>
+        <div class="product-info">
+          <div class="product-brand">OSPREY</div>
+          <h3 class="product-name">OSPREY Porter 46 旅行背包</h3>
+          <div class="product-tags"><span class="product-tag">超大容量</span><span class="product-tag">46L</span><span class="product-tag">长途旅行</span></div>
+          <div class="product-price"><span class="currency">¥</span>1199<span class="range"> - 1599</span></div>
+          <p class="product-desc">Farpoint 的大哥款。46L 超大容量、整体开合设计方便取物、压缩带调节厚薄、可隐藏背负系统。适合 7 天以上的长途旅行。</p>
+          <div class="product-specs"><span class="product-spec">📐 <strong>46L</strong></span><span class="product-spec">💻 <strong>15"</strong> 电脑仓</span><span class="product-spec">⭐ <strong>4.6★</strong></span><span class="product-spec">⚡ <strong>94%</strong> 好评</span></div>
+          <div class="product-actions">
+            <a href="https://mall.jd.com/index-1000225421.html" target="_blank" rel="noopener" class="btn btn-jd">京东旗舰店 →</a>
+            <a href="https://search.jd.com/Search?keyword=OSPREY+Porter+46&enc=utf-8" target="_blank" rel="noopener" class="btn btn-secondary">搜索产品</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12. Bellroy -->
+      <div class="product-card">
+        <div class="product-image"><span class="badge-rank">12</span><span class="img-emojis">🎒✨</span></div>
+        <div class="product-info">
+          <div class="product-brand">Bellroy</div>
+          <h3 class="product-name">Bellroy Transit Backpack 28L</h3>
+          <div class="product-tags"><span class="product-tag premium">澳洲极简</span><span class="product-tag tech">EDC优选</span><span class="product-tag">28L</span></div>
+          <div class="product-price"><span class="currency">¥</span>1299<span class="range"> - 1699</span></div>
+          <p class="product-desc">澳洲极简背包品牌。28L 看似小巧但收纳出色、隐藏式电脑仓、防水拉链、高级面料触感。都市通勤+短途旅行的品味之选。</p>
+          <div class="product-specs"><span class="product-spec">📐 <strong>28L(可扩展)</strong></span><span class="product-spec">💻 <strong>15"</strong> 电脑仓</span><span class="product-spec">⭐ <strong>4.6★</strong></span><span class="product-spec">⚡ <strong>93%</strong> 好评</span></div>
+          <div class="product-actions">
+            <a href="https://mall.jd.com/index-11978041.html" target="_blank" rel="noopener" class="btn btn-jd">京东旗舰店 →</a>
+            <a href="https://search.jd.com/Search?keyword=Bellroy+Transit+背包&enc=utf-8" target="_blank" rel="noopener" class="btn btn-secondary">搜索产品</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 13. Peak Design -->
+      <div class="product-card">
+        <div class="product-image"><span class="badge-rank">13</span><span class="img-emojis">🎒📸</span></div>
+        <div class="product-info">
+          <div class="product-brand">Peak Design</div>
+          <h3 class="product-name">Peak Design Travel Backpack 45L</h3>
+          <div class="product-tags"><span class="product-tag premium">摄影出行</span><span class="product-tag highlight">全能冠军</span><span class="product-tag">45L</span></div>
+          <div class="product-price"><span class="currency">¥</span>1999<span class="range"> - 2699</span></div>
+          <p class="product-desc">Kickstarter 传奇众筹品牌。45L 可扩展设计、模块化摄影内胆（另购）、MagLatch 磁吸扣、防水面料。摄影师和数码达人的终极之选。</p>
+          <div class="product-specs"><span class="product-spec">📐 <strong>45L(可扩展)</strong></span><span class="product-spec">💻 <strong>16"</strong> 电脑仓</span><span class="product-spec">⭐ <strong>4.8★</strong></span><span class="product-spec">⚡ <strong>96%</strong> 好评</span></div>
+          <div class="product-actions">
+            <a href="https://search.jd.com/Search?keyword=Peak+Design+Travel+Backpack&enc=utf-8" target="_blank" rel="noopener" class="btn btn-jd">京东查看 →</a>
+            <a href="https://www.taobao.com/list/item/peak-design-travel-backpack.htm" target="_blank" rel="noopener" class="btn btn-tmall">淘宝查看</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 14. Aer -->
+      <div class="product-card">
+        <div class="product-image"><span class="badge-rank">14</span><span class="img-emojis">🎒🏙️</span></div>
+        <div class="product-info">
+          <div class="product-brand">AER</div>
+          <h3 class="product-name">Aer Travel Pack 3 旅行背包 35L</h3>
+          <div class="product-tags"><span class="product-tag premium">旧金山设计</span><span class="product-tag tech">都市机能</span><span class="product-tag">35L</span></div>
+          <div class="product-price"><span class="currency">¥</span>1699<span class="range"> - 2299</span></div>
+          <p class="product-desc">旧金山机能品牌。专为「数字游民」设计：独立电脑仓+平板仓+配件收纳、840D 弹道尼龙耐磨耐造、极简高级外观。</p>
+          <div class="product-specs"><span class="product-spec">📐 <strong>35L</strong></span><span class="product-spec">💻 <strong>16"</strong> 电脑仓</span><span class="product-spec">⭐ <strong>4.6★</strong></span><span class="product-spec">⚡ <strong>93%</strong> 好评</span></div>
+          <div class="product-actions">
+            <a href="https://search.jd.com/Search?keyword=AER+Travel+Pack+3&enc=utf-8" target="_blank" rel="noopener" class="btn btn-jd">京东查看 →</a>
+            <a href="https://www.taobao.com/list/item/aer-travel-pack-3.htm" target="_blank" rel="noopener" class="btn btn-tmall">淘宝查看</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 15. TUMI -->
+      <div class="product-card">
+        <div class="product-image"><span class="badge-rank">15</span><span class="img-emojis">🎒💼</span></div>
+        <div class="product-info">
+          <div class="product-brand">TUMI / 途明</div>
+          <h3 class="product-name">TUMI Alpha Bravo 双肩包 38L</h3>
+          <div class="product-tags"><span class="product-tag premium">商务旗舰</span><span class="product-tag">38L</span><span class="product-tag">弹道尼龙</span></div>
+          <div class="product-price"><span class="currency">¥</span>2999<span class="range"> - 4499</span></div>
+          <p class="product-desc">商务出行终极选择。TUMI 标志性弹道尼龙终身质保、独立电脑仓+平板仓、USB 充电口、折叠西装层、奢华内衬。</p>
+          <div class="product-specs"><span class="product-spec">📐 <strong>38L</strong></span><span class="product-spec">💻 <strong>17"</strong> 电脑仓</span><span class="product-spec">⭐ <strong>4.7★</strong></span><span class="product-spec">⚡ <strong>95%</strong> 好评</span></div>
+          <div class="product-actions">
+            <a href="https://mall.jd.com/index-174391.html" target="_blank" rel="noopener" class="btn btn-jd">京东旗舰店 →</a>
+            <a href="https://mall.jd.com/index-1000134961.html" target="_blank" rel="noopener" class="btn btn-secondary">京东自营</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="compare">
+  <div class="container">
+    <div class="section-kicker">快速对比</div>
+    <h2 class="section-title">15 款背包参数一览</h2>
+    <p class="section-sub">一眼速览各款背包的核心参数，快速定位心仪之选。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>产品</th><th>容量</th><th>电脑仓</th><th>好评</th><th>参考价</th><th>风格</th><th>平台</th></tr></thead>
+        <tbody>
+          <tr><td class="product-cell">京东京造 机能双肩包</td><td>30L</td><td>15.6"</td><td class="rating-cell">95%</td><td class="price-cell">¥149-199</td><td class="tag-cell"><span class="mini-tag">基础实用</span></td><td><a href="https://search.jd.com/Search?keyword=京东京造+机能双肩包+30L" target="_blank" rel="noopener" style="color:var(--cyan)">京东</a></td></tr>
+          <tr><td class="product-cell">小米 极简都市双肩包</td><td>30L</td><td>15.6"</td><td class="rating-cell">94%</td><td class="price-cell">¥129-169</td><td class="tag-cell"><span class="mini-tag">简约</span></td><td><a href="https://search.jd.com/Search?keyword=小米+极简都市双肩包" target="_blank" rel="noopener" style="color:var(--cyan)">京东</a></td></tr>
+          <tr><td class="product-cell">SwissGear 1900</td><td>34L</td><td>17"</td><td class="rating-cell">92%</td><td class="price-cell">¥239-399</td><td class="tag-cell"><span class="mini-tag">经典耐用</span></td><td><a href="https://search.jd.com/Search?keyword=SwissGear+1900" target="_blank" rel="noopener" style="color:var(--cyan)">京东</a></td></tr>
+          <tr><td class="product-cell">地平线8号 机能背包</td><td>36L</td><td>16"</td><td class="rating-cell">95%</td><td class="price-cell">¥299-499</td><td class="tag-cell"><span class="mini-tag">国货优选</span></td><td><a href="https://search.jd.com/Search?keyword=地平线8号+双肩包+36L" target="_blank" rel="noopener" style="color:var(--cyan)">京东</a></td></tr>
+          <tr><td class="product-cell">北面 Surge</td><td>31L</td><td>15"</td><td class="rating-cell">93%</td><td class="price-cell">¥538-798</td><td class="tag-cell"><span class="mini-tag">通勤标杆</span></td><td><a href="https://search.jd.com/Search?keyword=北面+Surge+背包" target="_blank" rel="noopener" style="color:var(--cyan)">京东</a></td></tr>
+          <tr><td class="product-cell">Incase EO Travel</td><td>32L</td><td>16"</td><td class="rating-cell">94%</td><td class="price-cell">¥699-999</td><td class="tag-cell"><span class="mini-tag">苹果优选</span></td><td><a href="https://mall.jd.com/index-1000411427.html" target="_blank" rel="noopener" style="color:var(--cyan)">京东旗舰</a></td></tr>
+          <tr><td class="product-cell">新秀丽 Tectonic 2</td><td>33L</td><td>15.6"</td><td class="rating-cell">92%</td><td class="price-cell">¥629-899</td><td class="tag-cell"><span class="mini-tag">商务经典</span></td><td><a href="https://search.jd.com/Search?keyword=新秀丽+Tectonic+双肩包" target="_blank" rel="noopener" style="color:var(--cyan)">京东</a></td></tr>
+          <tr><td class="product-cell">Patagonia Black Hole</td><td>32L</td><td>15"</td><td class="rating-cell">96%</td><td class="price-cell">¥899-1299</td><td class="tag-cell"><span class="mini-tag">户外环保</span></td><td><a href="https://search.jd.com/Search?keyword=Patagonia+Black+Hole+背包" target="_blank" rel="noopener" style="color:var(--cyan)">京东</a></td></tr>
+          <tr><td class="product-cell">Thule Subterra 34L</td><td>34L</td><td>15.6"</td><td class="rating-cell">93%</td><td class="price-cell">¥999-1399</td><td class="tag-cell"><span class="mini-tag">北欧设计</span></td><td><a href="https://mall.jd.com/index-13756041.html" target="_blank" rel="noopener" style="color:var(--cyan)">京东旗舰</a></td></tr>
+          <tr><td class="product-cell">OSPREY Farpoint 40</td><td>40L</td><td>15"</td><td class="rating-cell">95%</td><td class="price-cell">¥1099-1499</td><td class="tag-cell"><span class="mini-tag">旅行之王</span></td><td><a href="https://mall.jd.com/index-1000225421.html" target="_blank" rel="noopener" style="color:var(--cyan)">京东旗舰</a></td></tr>
+          <tr><td class="product-cell">OSPREY Porter 46</td><td>46L</td><td>15"</td><td class="rating-cell">94%</td><td class="price-cell">¥1199-1599</td><td class="tag-cell"><span class="mini-tag">长途首选</span></td><td><a href="https://mall.jd.com/index-1000225421.html" target="_blank" rel="noopener" style="color:var(--cyan)">京东旗舰</a></td></tr>
+          <tr><td class="product-cell">Bellroy Transit 28L</td><td>28L+</td><td>15"</td><td class="rating-cell">93%</td><td class="price-cell">¥1299-1699</td><td class="tag-cell"><span class="mini-tag">极简品味</span></td><td><a href="https://mall.jd.com/index-11978041.html" target="_blank" rel="noopener" style="color:var(--cyan)">京东旗舰</a></td></tr>
+          <tr><td class="product-cell">Aer Travel Pack 3</td><td>35L</td><td>16"</td><td class="rating-cell">93%</td><td class="price-cell">¥1699-2299</td><td class="tag-cell"><span class="mini-tag">数字游民</span></td><td><a href="https://search.jd.com/Search?keyword=AER+Travel+Pack+3" target="_blank" rel="noopener" style="color:var(--cyan)">京东</a></td></tr>
+          <tr><td class="product-cell">Peak Design Travel 45L</td><td>45L+</td><td>16"</td><td class="rating-cell">96%</td><td class="price-cell">¥1999-2699</td><td class="tag-cell"><span class="mini-tag">全能摄影</span></td><td><a href="https://search.jd.com/Search?keyword=Peak+Design+Travel+Backpack" target="_blank" rel="noopener" style="color:var(--cyan)">京东</a></td></tr>
+          <tr><td class="product-cell">TUMI Alpha Bravo</td><td>38L</td><td>17"</td><td class="rating-cell">95%</td><td class="price-cell">¥2999-4499</td><td class="tag-cell"><span class="mini-tag">商务旗舰</span></td><td><a href="https://mall.jd.com/index-174391.html" target="_blank" rel="noopener" style="color:var(--cyan)">京东旗舰</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section bg-glow-3" id="scenarios">
+  <div class="container">
+    <div class="section-kicker">场景匹配</div>
+    <h2 class="section-title">按需选择，不踩坑</h2>
+    <p class="section-sub">不同的使用场景对应不同的最佳选择，根据你的核心需求快速定位。</p>
+    <div class="scenario-grid">
+      <div class="scenario-card" style="background:linear-gradient(135deg,rgba(0,212,255,.04),transparent)"><h3>💼 日常通勤 + 偶尔出差</h3><p>需要既能装电脑又能临时出差 1-3 天的背包。重点是电脑保护、城市外观、轻便舒适。</p><div class="rec-list"><span>北面 Surge</span><span>Bellroy Transit</span><span>Incase EO</span><span>京东京造</span><span>地平线8号</span></div></div>
+      <div class="scenario-card" style="background:linear-gradient(135deg,rgba(255,179,71,.04),transparent)"><h3>✈️ 长途旅行 + 数字游民</h3><p>要能装下至少 5-7 天的衣物+全部数码装备。大容量、好背负、可登机是关键。</p><div class="rec-list"><span>OSPREY Farpoint 40</span><span>Peak Design 45L</span><span>Aer Travel Pack 3</span><span>OSPREY Porter 46</span></div></div>
+      <div class="scenario-card" style="background:linear-gradient(135deg,rgba(179,136,255,.04),transparent)"><h3>🏢 商务出行 + 客户拜访</h3><p>外观要够商务、材质要够高级、收纳要够有条理。品牌形象和耐用性同样重要。</p><div class="rec-list"><span>TUMI Alpha Bravo</span><span>新秀丽 Tectonic 2</span><span>Thule Subterra</span></div></div>
+      <div class="scenario-card" style="background:linear-gradient(135deg,rgba(0,230,118,.04),transparent)"><h3>🏕️ 户外旅行 + 轻量化</h3><p>防水耐磨、轻量背负、适应各种天气和路况。户外品牌的专长就在于此。</p><div class="rec-list"><span>Patagonia Black Hole</span><span>OSPREY Farpoint</span><span>Thule Subterra</span><span>SwissGear</span></div></div>
+      <div class="scenario-card" style="background:linear-gradient(135deg,rgba(255,107,157,.04),transparent)"><h3>📸 摄影 + 数码创作</h3><p>相机+镜头+笔记本+硬盘+充电器…… 需要模块化收纳和优秀保护性。</p><div class="rec-list"><span>Peak Design 45L</span><span>Aer Travel Pack 3</span><span>Incase EO</span><span>Thule Subterra</span></div></div>
+      <div class="scenario-card" style="background:linear-gradient(135deg,rgba(255,179,71,.04),transparent)"><h3>🎒 学生党 + 预算有限</h3><p>书本+电脑+日常用品，性价比第一。¥500 以内也能买到很好的大容量背包。</p><div class="rec-list"><span>京东京造</span><span>小米双肩包</span><span>SwissGear 1900</span><span>地平线8号</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="tips">
+  <div class="container">
+    <div class="section-kicker">购买贴士</div>
+    <h2 class="section-title">聪明买包小技巧</h2>
+    <p class="section-sub">在下单之前，记住这几条能帮你省心又省钱。</p>
+    <div class="tips-grid">
+      <div class="tip-card"><span class="tip-num">1</span><div><h4>关注大促节点</h4><p>618、双11、双12 期间，京东和天猫旗舰店折扣最大，很多旅行背包在促销时能便宜 20%-40%。</p></div></div>
+      <div class="tip-card"><span class="tip-num">2</span><div><h4>看好登机尺寸</h4><p>大部分国际航班登机行李要求 55×35×20cm 以内。40L 左右的背包通常符合标准，但装满后可能超限。</p></div></div>
+      <div class="tip-card"><span class="tip-num">3</span><div><h4>先看差评再下单</h4><p>好评可以刷，差评更真实。重点关注「肩带滑落」「拉链卡顿」「电脑仓太紧」「面料起球」等关键词。</p></div></div>
+      <div class="tip-card"><span class="tip-num">4</span><div><h4>注意背包自重</h4><p>40L 旅行背包空重通常在 1.2-1.8kg 之间。太重的背包装满后会超过 10kg，出行体验大打折扣。</p></div></div>
+      <div class="tip-card"><span class="tip-num">5</span><div><h4>外接键盘要单独装</h4><p>机械键盘通常无法放入电脑仓。选择有独立前仓或底部开口的背包，或者准备一个键盘收纳包。</p></div></div>
+      <div class="tip-card"><span class="tip-num">6</span><div><h4>京东自营 vs 旗舰店</h4><p>京东自营物流快、退换方便；品牌旗舰店款式更全。天猫旗舰店和淘宝授权店也值得对比价格。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-kicker">常见问题</div>
+    <h2 class="section-title">你可能还想知道</h2>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q">30L 和 40L 到底怎么选？</div><div class="faq-a">30L 适合 1-3 天短途旅行+日常通勤，足够装电脑、换洗衣物和洗漱用品。40L 适合 4-7 天旅行，可以多带一双鞋和外套。不确定的话选 35L 左右最稳妥。</div></div>
+      <div class="faq-item"><div class="faq-q">可以带上飞机吗？</div><div class="faq-a">大部分 40L 以下的旅行背包都符合登机尺寸要求，但装满后可能略微超限。建议选择有「登机尺寸认证」的款式。OSPREY Farpoint 40 和 Peak Design 45L（未扩展状态）是公认的登机友好选择。</div></div>
+      <div class="faq-item"><div class="faq-q">外接键盘和鼠标怎么放？</div><div class="faq-a">全尺寸机械键盘建议用独立键盘收纳包放入主仓。紧凑型键盘（60%/75%）可直接放入前袋或顶部口袋。鼠标放入配件袋即可。Aer Travel Pack 3 和 Peak Design 的快取开口设计对键盘收纳特别友好。</div></div>
+      <div class="faq-item"><div class="faq-q">哪个平台买最划算？</div><div class="faq-a">京东自营：物流快、售后好。天猫旗舰店：品牌授权保证，88VIP 有额外折扣。淘宝授权店：价格可能最低，但需仔细鉴别真伪。建议优先选择京东自营或品牌天猫旗舰店。</div></div>
+      <div class="faq-item"><div class="faq-q">背包面料怎么选？</div><div class="faq-a">尼龙（Nylon）：耐磨轻量，旅行首选。聚酯纤维：价格便宜但耐磨略逊。弹道尼龙：最耐用（TUMI 用），较重。再生面料：Patagonia 等环保品牌使用，性能不输原生面料。</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>本指南仅供参考，价格为市场参考区间，请以各平台实时售价为准。</p>
+    <p style="margin-top:6px">部分品牌使用品牌旗舰店 / 京东自营链接，为您提供可靠的购买渠道。</p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    q.classList.toggle('open');
+    q.nextElementSibling.classList.toggle('show');
+  });
+});
+document.querySelector('.faq-q')?.classList.add('open');
+document.querySelector('.faq-a')?.classList.add('show');
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => { backTop.classList.toggle('visible', window.scrollY > 300); });
+backTop.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); const t = document.querySelector(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior: 'smooth' }); });
+});
+</script>
+</body>
+</html>

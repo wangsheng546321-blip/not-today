@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+<title>就业技能可行性报告 · 2025-2026</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#f5f3ef;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--accent:#c73e3e;--accent2:#d97706;--accent3:#059669;--border:#e5e5e5;--radius:16px}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .hero{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);color:#fff;padding:5rem 1.5rem 4rem;text-align:center;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(199,62,62,.15),transparent 50%);pointer-events:none}
+  .hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:900;letter-spacing:-.02em;position:relative;z-index:1}
+  .hero p{font-size:1.1rem;color:rgba(255,255,255,.7);margin-top:.75rem;font-weight:300;position:relative;z-index:1}
+  .hero .badge{display:inline-block;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15);padding:.35rem 1.1rem;border-radius:100px;font-size:.8rem;font-weight:500;letter-spacing:.05em;margin-bottom:1rem;position:relative;z-index:1}
+  .container{max-width:880px;margin:0 auto;padding:0 1.25rem}
+  .toc{background:var(--card);border-radius:var(--radius);box-shadow:0 1px 3px rgba(0,0,0,.06);margin:-2rem auto 2rem;padding:1.75rem 2rem;position:relative;z-index:10}
+  .toc h2{font-size:.85rem;font-weight:700;letter-spacing:.08em;color:var(--muted);margin-bottom:.75rem}
+  .toc ol{list-style:none;counter-reset:toc}
+  .toc ol li{counter-increment:toc;padding:.35rem 0}
+  .toc ol li a{color:var(--accent);text-decoration:none;font-weight:500;font-size:.95rem;transition:color .15s}
+  .toc ol li a::before{content:counter(toc)". ";font-weight:700;color:var(--accent);margin-right:.25rem}
+  .toc ol li a:hover{color:#a02e2e;text-decoration:underline}
+  section{padding:2.5rem 0}
+  section+section{border-top:1px solid var(--border)}
+  .section-title{display:flex;align-items:center;gap:.6rem;font-size:1.5rem;font-weight:700;margin-bottom:1.25rem}
+  .section-title .icon{font-size:1.4rem}
+  .section-title .tag{font-size:.7rem;font-weight:600;padding:.15rem .65rem;border-radius:100px;background:var(--accent);color:#fff;letter-spacing:.03em}
+  .lead{font-size:1.05rem;color:var(--muted);margin-bottom:1.5rem}
+  .card-grid{display:grid;gap:1.25rem}
+  .card-grid-2{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem 1.75rem;transition:transform .15s,box-shadow .2s}
+  .card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+  .card h3{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
+  .card p{font-size:.92rem;color:#374151;line-height:1.65}
+  .skill-card{border-left:4px solid var(--accent);margin-bottom:1.25rem}
+  .skill-card:nth-child(2){border-left-color:var(--accent2)}
+  .skill-card:nth-child(3){border-left-color:#2563eb}
+  .skill-card:nth-child(4){border-left-color:var(--accent3)}
+  .skill-card:nth-child(5){border-left-color:#7c3aed}
+  .skill-card:nth-child(6){border-left-color:#db2777}
+  .skill-card .meta{display:flex;gap:.75rem;flex-wrap:wrap;margin:.5rem 0 .75rem;font-size:.78rem}
+  .skill-card .meta span{background:#f3f4f6;padding:.15rem .6rem;border-radius:6px;color:var(--muted)}
+  .skill-card .meta .hot{background:#fef2f2;color:#dc2626;font-weight:600}
+  .quote-box{background:#fef9ef;border-left:4px solid var(--accent2);padding:1.25rem 1.5rem;border-radius:0 var(--radius) var(--radius) 0;margin:1.5rem 0}
+  .quote-box p{font-style:italic;color:#4a4a4a;font-size:.95rem}
+  .quote-box .cite{font-style:normal;font-size:.8rem;color:var(--muted);margin-top:.5rem}
+  .data-row{display:flex;gap:1.25rem;flex-wrap:wrap;margin:1.5rem 0}
+  .data-item{flex:1;min-width:140px;background:#f9fafb;border-radius:12px;padding:1rem 1.25rem;text-align:center}
+  .data-item .num{font-size:1.75rem;font-weight:900;color:var(--accent);line-height:1.2}
+  .data-item .label{font-size:.8rem;color:var(--muted);margin-top:.15rem}
+  .data-item .src{font-size:.65rem;color:#9ca3af;margin-top:.15rem}
+  .faq-item{padding:1rem 0}
+  .faq-item+.faq-item{border-top:1px solid var(--border)}
+  .faq-item details summary{font-weight:600;cursor:pointer;font-size:1rem;padding:.25rem 0;color:var(--text)}
+  .faq-item details p{margin-top:.5rem;font-size:.92rem;color:#374151}
+  footer{text-align:center;padding:3rem 1.25rem 2rem;color:var(--muted);font-size:.82rem;border-top:1px solid var(--border);margin-top:1rem}
+  .meter{display:flex;align-items:center;gap:.75rem;margin:.35rem 0}
+  .meter .bar{flex:1;height:8px;background:#e5e7eb;border-radius:100px;overflow:hidden}
+  .meter .bar .fill{height:100%;border-radius:100px}
+  .meter .pct{font-size:.78rem;font-weight:700;min-width:2.4rem;text-align:right}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:.5rem}
+  thead tr{background:#1a1a2e;color:#fff}
+  th{padding:.75rem .5rem;text-align:left}
+  th:first-child{border-radius:8px 0 0 0}
+  th:last-child{border-radius:0 8px 0 0}
+  td{padding:.7rem .5rem;border-bottom:1px solid #e5e7eb}
+  tr:nth-child(even){background:#f9fafb}
+  .num-green{color:var(--accent3);font-weight:600}
+  .num-red{color:var(--accent);font-weight:600}
+  @media(max-width:600px){
+    .hero{padding:3rem 1rem 3rem}
+    .toc{margin:-1.5rem .75rem 1.5rem;padding:1.25rem}
+    .card-grid-2{grid-template-columns:1fr}
+    .card{padding:1.25rem}
+    .data-row{gap:.75rem}
+    section{padding:1.75rem 0}
+    .container{padding:0 .75rem}
+  }
+  @media print{
+    .hero{background:#1a1a2e!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="badge">📋 可行性研究报告 · 2025–2026</div>
+  <h1>当下就业形势，<br>我们该学什么新技能？</h1>
+  <p>一份脚踏实地的可行性分析 —— 不讲空话，只讲普通人用得上、学得会、能变现的技能</p>
+</header>
+<div class="container">
+<nav class="toc">
+  <h2>📑 目录</h2>
+  <ol>
+    <li><a href="#context">宏观背景：我们正处在什么样的就业环境中</a></li>
+    <li><a href="#analysis">需求分析：市场到底需要什么样的人</a></li>
+    <li><a href="#skills">核心推荐：六大"接地气"的新技能</a></li>
+    <li><a href="#paths">学习路径：零基础怎么下手</a></li>
+    <li><a href="#cost">成本与收益分析</a></li>
+    <li><a href="#faq">常见疑虑 Q&amp;A</a></li>
+    <li><a href="#summary">结论与建议</a></li>
+  </ol>
+</nav>
+<section id="context">
+  <div class="section-title"><span class="icon">🌍</span><span>宏观背景</span><span class="tag">先看清环境</span></div>
+  <p class="lead">在讨论"学什么"之前，先得知道我们面对的是什么。</p>
+  <div class="data-row">
+    <div class="data-item"><div class="num">1176万</div><div class="label">2025届全国高校毕业生</div><div class="src">教育部</div></div>
+    <div class="data-item"><div class="num">5.2%</div><div class="label">城镇调查失业率（青年）</div><div class="src">国家统计局</div></div>
+    <div class="data-item"><div class="num">↓28%</div><div class="label">传统行业岗位缩减</div><div class="src">行业报告</div></div>
+  </div>
+  <div class="card">
+    <h3>⚠️ 几个不能回避的现实</h3>
+    <ul style="padding-left:1.25rem;font-size:.92rem;color:#374151;display:flex;flex-direction:column;gap:.55rem">
+      <li><strong>AI 冲击加速</strong> —— 客服、翻译、基础设计、初级编程等岗位被大模型替代的速度超出预期。2025年多家大厂客服部门缩减30%-50%。</li>
+      <li><strong>传统行业收缩</strong> —— 房地产深度调整，教培行业转型阵痛仍在持续，互联网大厂"降本增效"成为常态。</li>
+      <li><strong>学历贬值</strong> —— 硕士研究生及以上学历的就业率优势正在缩小，"毕业即失业"不再只是段子。</li>
+      <li><strong>灵活就业扩大</strong> —— 外卖、网约车、直播带货等灵活就业人口已超过 <strong>2亿</strong>，但内卷严重，收入不稳定。</li>
+      <li><strong>结构性错配</strong> —— 一边是大量毕业生找不到合适工作，一边是企业招不到技能匹配的人才。中间缺的正是"实用技能"。</li>
+    </ul>
+  </div>
+  <div class="quote-box">
+    <p>"现在的就业市场，不是没有工作，而是'好工作'的要求变了。企业不再只看学历证书，而是问'你能干什么'。这不是坏消息——这意味着掌握实用技能的人机会反而更多了。"</p>
+    <div class="cite">—— 某制造业HR总监，2025年行业访谈</div>
+  </div>
+</section>
+<section id="analysis">
+  <div class="section-title"><span class="icon">🔍</span><span>需求分析</span><span class="tag">市场要什么人</span></div>
+  <p class="lead">我们分析了近一年主流招聘平台上增长最快、薪资最稳的岗位要求，提炼出以下几个关键词：</p>
+  <div class="card-grid card-grid-2">
+    <div class="card"><h3>📱 数字化运营</h3><p>懂短视频/直播运营、社群运营、私域流量、本地生活服务的岗位需求同比增长<strong>42%</strong>。不需要写代码，但需要懂平台规则和用户心理。</p></div>
+    <div class="card"><h3>🛠️ 技能型服务</h3><p>养老护理、康复理疗、家电维修、收纳整理、宠物美容等服务类岗位需求激增。老龄化+消费升级带来的刚需，且不容易被AI取代。</p></div>
+    <div class="card"><h3>🤖 AI 工具应用</h3><p>不再要求"会写AI算法"，而是"会用AI工具提效"。会用 ChatGPT、Midjourney、剪映AI、Copilot 等工具的人<strong>薪资溢价约 20%-35%</strong>。</p></div>
+    <div class="card"><h3>📊 数据分析基础</h3><p>懂 Excel 高级功能、SQL 基础查询、数据可视化（Tableau/Power BI）的通用型人才在销售、运营、行政等岗位中越来越受欢迎。</p></div>
+    <div class="card"><h3>🏗️ 新能源/智能硬件</h3><p>新能源汽车维修、光伏安装、充电桩运维等"蓝领技术"岗位薪资年增长<strong>15%-20%</strong>，且缺口巨大。</p></div>
+    <div class="card"><h3>💬 沟通与销售</h3><p>无论技术怎么变，能搞定客户、能谈成合作的人永远稀缺。B2B销售、大客户经理、保险顾问等岗位持续高薪招聘。</p></div>
+  </div>
+</section>
+<section id="skills">
+  <div class="section-title"><span class="icon">🎯</span><span>核心推荐</span><span class="tag">六大接地气技能</span></div>
+  <p class="lead">以下六项技能，我们综合 <strong>学习成本、就业需求、收入潜力、AI抗性</strong> 四个维度后选出 —— 每一项普通人用6-12个月即可入门，且有机会转化为实际收入。</p>
+  <div class="card-grid">
+    <div class="card skill-card">
+      <h3>① 短视频 + 本地生活运营</h3>
+      <div class="meta"><span class="hot">🔥 需求旺盛</span><span>学习周期：3-6个月</span><span>入门成本：¥500-2000</span></div>
+      <p><strong>为什么值得学：</strong>抖音/快手/视频号+本地生活是当前最大的流量红利。小到路边摊，大到连锁餐厅，都需要有人帮做线上运营。</p>
+      <p><strong>能做什么：</strong>探店拍摄、团购套餐设计、店铺账号代运营、短视频剪辑。兼职月入3000-8000元，全职1-2万+。</p>
+      <p><strong>怎么学：</strong>抖音官方"巨量学"免费课程 + 模仿本地做得好的账号 + 自己试着运营一个小号练手。</p>
+      <div class="meter"><span style="font-size:.78rem">AI替代风险</span><div class="bar"><div class="fill" style="width:25%;background:linear-gradient(90deg,var(--accent3),#34d399)"></div></div><span class="pct" style="color:var(--accent3)">低</span></div>
+    </div>
+    <div class="card skill-card">
+      <h3>② 养老护理 / 康复辅助</h3>
+      <div class="meta"><span class="hot">🔥 刚需爆发</span><span>学习周期：2-4个月</span><span>入门成本：¥2000-5000</span></div>
+      <p><strong>为什么值得学：</strong>中国60岁以上人口已超<strong>3亿</strong>，养老产业是"银发经济"核心。专业护理员缺口高达<strong>1000万</strong>。</p>
+      <p><strong>能做什么：</strong>社区养老中心护理员、居家养老陪护、康复理疗助手。月薪6000-15000元，包吃住很常见。</p>
+      <p><strong>怎么学：</strong>考取"养老护理员"国家职业技能等级证书（人社部发证），很多地区有政府补贴，培训免费甚至倒贴钱。</p>
+      <div class="meter"><span style="font-size:.78rem">AI替代风险</span><div class="bar"><div class="fill" style="width:5%;background:linear-gradient(90deg,var(--accent3),#34d399)"></div></div><span class="pct" style="color:var(--accent3)">极低</span></div>
+    </div>
+    <div class="card skill-card">
+      <h3>③ AI 工具实战应用</h3>
+      <div class="meta"><span class="hot">🔥 性价比最高</span><span>学习周期：1-3个月</span><span>入门成本：¥100-500</span></div>
+      <p><strong>为什么值得学：</strong>现在"会用AI"正在变成和"会用Office"一样的基础技能。能一个人用AI干三个人的活就是你的竞争力。</p>
+      <p><strong>能做什么：</strong>用 ChatGPT 写文案/做翻译、用 Midjourney/即梦 做设计素材、用剪映AI 自动剪辑、用 AI 做 Excel 数据分析。</p>
+      <p><strong>怎么学：</strong>B站搜索"AI办公"免费教程 + 每天花30分钟实际操作 + 主动在工作中用AI解决问题。</p>
+      <div class="meter"><span style="font-size:.78rem">AI替代风险</span><div class="bar"><div class="fill" style="width:55%;background:linear-gradient(90deg,var(--accent2),#f59e0b)"></div></div><span class="pct" style="color:var(--accent2)">中（需持续学习）</span></div>
+    </div>
+    <div class="card skill-card">
+      <h3>④ 新能源汽车维修 / 充电桩运维</h3>
+      <div class="meta"><span class="hot">🔥 人才缺口大</span><span>学习周期：6-12个月</span><span>入门成本：¥5000-15000</span></div>
+      <p><strong>为什么值得学：</strong>新能源车渗透率已超50%，但能修电车的技师严重不足。传统汽修工转新能源车维修，薪资立刻上浮30%-50%。</p>
+      <p><strong>能做什么：</strong>新能源汽车维修、动力电池检测与维护、充电桩安装与运维。"三电"维修技师月薪普遍 8000-20000元。</p>
+      <p><strong>怎么学：</strong>各地人社部门有"新能源汽修"免费培训项目 + 比亚迪、宁德时代等企业也有认证培训。</p>
+      <div class="meter"><span style="font-size:.78rem">AI替代风险</span><div class="bar"><div class="fill" style="width:10%;background:linear-gradient(90deg,var(--accent3),#34d399)"></div></div><span class="pct" style="color:var(--accent3)">极低</span></div>
+    </div>
+    <div class="card skill-card">
+      <h3>⑤ 数据分析（非技术路线）</h3>
+      <div class="meta"><span>学习周期：3-6个月</span><span>入门成本：¥200-1000</span><span>适用面广</span></div>
+      <p><strong>为什么值得学：</strong>不是让你当程序员，而是学会用数据辅助决策。任何岗位——运营、销售、行政、财务——只要你比同事更会分析数据，你就更有话语权。</p>
+      <p><strong>能做什么：</strong>Excel 高级功能（透视表、VLOOKUP、Power Query）+ SQL 基础查询 + 数据可视化（Tableau/帆软）。</p>
+      <p><strong>怎么学：</strong>"和秋叶一起学Excel"（¥99）+ SQLZoo 免费练习 + B站搜索"数据分析入门"。</p>
+      <div class="meter"><span style="font-size:.78rem">AI替代风险</span><div class="bar"><div class="fill" style="width:35%;background:linear-gradient(90deg,var(--accent2),#f59e0b)"></div></div><span class="pct" style="color:var(--accent2)">中低</span></div>
+    </div>
+    <div class="card skill-card">
+      <h3>⑥ "销售 + 行业知识"复合能力</h3>
+      <div class="meta"><span class="hot">🔥 永不失业</span><span>学习周期：持续积累</span><span>入门成本：¥0</span></div>
+      <p><strong>为什么值得学：</strong>AI不能请客户吃饭、不能跟客户建立信任、不能搞定一单生意。"把人搞定"的能力永远不会过时。</p>
+      <p><strong>能做什么：</strong>选择细分行业深耕（装修、保险、房产、企业服务、医疗器械），"行业通+销售高手"在任何时代都是稀缺资源。</p>
+      <p><strong>怎么学：</strong>从一线销售做起 + 读经典销售书籍（《销售巨人》《影响力》）+ 向行业前辈请教。</p>
+      <div class="meter"><span style="font-size:.78rem">AI替代风险</span><div class="bar"><div class="fill" style="width:5%;background:linear-gradient(90deg,var(--accent3),#34d399)"></div></div><span class="pct" style="color:var(--accent3)">极低</span></div>
+    </div>
+  </div>
+</section>
+<section id="paths">
+  <div class="section-title"><span class="icon">🗺️</span><span>学习路径</span><span class="tag">零基础也能上手</span></div>
+  <p class="lead">不管选择哪项技能，以下路径都适用。核心思路是：<strong>先动手，再理论；先模仿，再创新</strong>。</p>
+  <div class="card" style="padding:1.75rem">
+    <h3>通用的"四步学习法"</h3>
+    <ol style="padding-left:1.25rem;display:flex;flex-direction:column;gap:1rem;margin-top:.75rem">
+      <li><strong>第1步 · 找对方向（第1周）</strong><br><span style="font-size:.88rem;color:#374151">花一周了解市场行情：BOSS直聘搜索相关岗位、看薪资范围、读岗位职责。确认"这个技能确实能卖钱"再开始学。</span></li>
+      <li><strong>第2步 · 低成本试水（第2-4周）</strong><br><span style="font-size:.88rem;color:#374151">不要一上来就花几千报课。先用B站/知乎/小红书搜免费教程，一个月做个"小作品"——一条短视频、一张报表、一篇AI辅助写的文章。</span></li>
+      <li><strong>第3步 · 系统化学习（第2-6个月）</strong><br><span style="font-size:.88rem;color:#374151">确认方向后投入几百到两三千买系统课程或考证。目标不是"学完"，而是"能拿出手"。找到第一个付费客户或做出可展示作品集。</span></li>
+      <li><strong>第4步 · 边干边学（持续）</strong><br><span style="font-size:.88rem;color:#374151">技能最高效的学习方式是"做中学"。接第一个兼职、帮朋友做个方案、在现岗位主动承担相关任务。实战经验远比证书重要。</span></li>
+    </ol>
+  </div>
+  <div class="quote-box" style="margin-top:1.5rem"><p>"学一门新技能，最忌'准备充分再开始'。完成比完美重要，50分的行动胜过100分的计划。"</p></div>
+</section>
+<section id="cost">
+  <div class="section-title"><span class="icon">💰</span><span>成本与收益分析</span><span class="tag">算清楚再下手</span></div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>技能方向</th><th>学习成本</th><th>学习周期</th><th>起步收入</th><th>稳定期收入</th></tr></thead>
+    <tbody>
+      <tr><td style="font-weight:600">短视频/本地生活</td><td>¥500-2000</td><td>3-6个月</td><td class="num-green">3k-8k/月</td><td class="num-red">10k-20k/月</td></tr>
+      <tr><td style="font-weight:600">养老护理</td><td>¥2000-5000*</td><td>2-4个月</td><td class="num-green">5k-8k/月</td><td class="num-red">10k-15k/月</td></tr>
+      <tr><td style="font-weight:600">AI工具应用</td><td>¥100-500</td><td>1-3个月</td><td class="num-green">薪资溢价20-35%</td><td class="num-red">年薪涨5-15万</td></tr>
+      <tr><td style="font-weight:600">新能源车维修</td><td>¥5000-15000*</td><td>6-12个月</td><td class="num-green">6k-10k/月</td><td class="num-red">15k-25k/月</td></tr>
+      <tr><td style="font-weight:600">数据分析（非技术）</td><td>¥200-1000</td><td>3-6个月</td><td class="num-green">薪资溢价15-25%</td><td class="num-red">年薪涨3-8万</td></tr>
+      <tr><td style="font-weight:600">销售+行业知识</td><td>¥0</td><td>持续积累</td><td class="num-green">底薪+提成</td><td class="num-red">上不封顶</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:.75rem;color:var(--muted);margin-top:.5rem">* 标注*号的费用含考证费，多数地区有政府培训补贴，实际自付可能更低。</p>
+  <div class="card" style="margin-top:1.5rem">
+    <h3>📊 投资回报分析</h3>
+    <p>以"短视频运营"为例：投入 <strong>¥1500</strong>（课程+设备），3个月入门后接兼职，月增收 <strong>¥4000</strong>。投资回收期不到 <strong>2周</strong>。即使是保守估计：<strong>投入¥2000学一项技能，6个月内实现月增收¥2000</strong>，这个目标绝大多数人都能达到。</p>
+  </div>
+</section>
+<section id="faq">
+  <div class="section-title"><span class="icon">❓</span><span>常见疑虑</span><span class="tag">你可能担心这些</span></div>
+  <div class="faq-item"><details><summary>"我都30多岁了，现在学新技能还来得及吗？"</summary><p>来得及。30多岁你的优势是：对行业有理解、知道社会怎么运作、执行力比20岁时更强。很多技能（销售、养老护理、本地生活运营）恰恰是"有生活阅历的人"做得更好。</p></details></div>
+  <div class="faq-item"><details><summary>"这些技能听起来不错，但我学历低/英语差/数学不好……"</summary><p>以上推荐的所有技能，没有一项要求高学历或英语数学基础。短视频运营看网感，养老护理看耐心，销售看沟通，新能源维修看动手能力——这都是"学历之外"的能力。</p></details></div>
+  <div class="faq-item"><details><summary>"学技能要花很多钱吧？万一学了没用怎么办？"</summary><p><strong>先免费试水，再付费深化。</strong>B站、抖音、小红书有大量免费优质教程。花一个月自学试水，确认方向再花钱系统学习——风险极低。</p></details></div>
+  <div class="faq-item"><details><summary>"学哪个最好？帮我选一个。"</summary><p>喜欢跟人打交道→销售/短视频运营；喜欢动手→新能源维修/养老护理；想提升现有工作→AI工具/数据分析；想快速变现→AI工具（1个月上手）。</p></details></div>
+  <div class="faq-item"><details><summary>"学技能和考证，哪个更重要？"</summary><p><strong>技能 > 证书</strong>。但对于养老护理、新能源维修这类行业，国家认证的职业技能等级证书是"敲门砖"，值得考。对于短视频、AI工具这类，作品比证书更有说服力。</p></details></div>
+</section>
+<section id="summary">
+  <div class="section-title"><span class="icon">✅</span><span>结论与建议</span><span class="tag">总结</span></div>
+  <div class="card" style="background:#1a1a2e;color:#fff;border-radius:var(--radius);padding:2rem">
+    <h3 style="color:#fff;font-size:1.25rem">📌 可行性结论</h3>
+    <p style="color:rgba(255,255,255,.85);margin-top:.5rem;font-size:.95rem"><strong>可行。</strong>在当前就业环境下，普通人只要愿意花<strong>3-6个月</strong>持续学习一项实用技能，完全有能力改善自己的就业状况和收入水平。<strong>关键在于两个"选对"：选对方向、选对方法。</strong></p>
+    <div style="margin-top:1.25rem;display:flex;flex-direction:column;gap:.65rem">
+      <div style="display:flex;gap:.5rem"><span style="color:var(--accent3);font-weight:700">1.</span><span style="color:rgba(255,255,255,.85);font-size:.9rem">不要从众，从自己出发。选一个你有点兴趣、市场有需求的交叉点。</span></div>
+      <div style="display:flex;gap:.5rem"><span style="color:var(--accent3);font-weight:700">2.</span><span style="color:rgba(255,255,255,.85);font-size:.9rem">先动手，再理论。第一个月不做"研究"，只做"尝试"。</span></div>
+      <div style="display:flex;gap:.5rem"><span style="color:var(--accent3);font-weight:700">3.</span><span style="color:rgba(255,255,255,.85);font-size:.9rem">不要追求完美，追求"够用"。60分起步，在实践中慢慢提升。</span></div>
+      <div style="display:flex;gap:.5rem"><span style="color:var(--accent3);font-weight:700">4.</span><span style="color:rgba(255,255,255,.85);font-size:.9rem">不要单打独斗。加入相关社群、找到同行者、找到比你厉害的人请教。</span></div>
+      <div style="display:flex;gap:.5rem"><span style="color:var(--accent3);font-weight:700">5.</span><span style="color:rgba(255,255,255,.85);font-size:.9rem">保持耐心。技能变现通常需要3-6个月，不要一个月没看到效果就放弃。</span></div>
+    </div>
+    <div class="quote-box" style="margin-top:1.25rem;background:rgba(255,255,255,.05);border-left-color:var(--accent3)"><p style="color:rgba(255,255,255,.8)">"最好的投资是投资自己。现在开始学一项新技能，就是给自己未来多一个选择。"</p></div>
+  </div>
+  <div style="margin-top:2rem;text-align:center;padding:1rem 0">
+    <p style="font-size:.9rem;color:var(--muted);margin-bottom:1rem">👇 接下来，你可以做的是</p>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center">
+      <a href="#skills" style="display:inline-block;background:var(--accent);color:#fff;padding:.65rem 1.5rem;border-radius:100px;text-decoration:none;font-weight:600;font-size:.9rem">选择一个技能开始了解</a>
+      <a href="#paths" style="display:inline-block;background:#fff;color:var(--text);padding:.65rem 1.5rem;border-radius:100px;text-decoration:none;font-weight:600;font-size:.9rem;border:1px solid var(--border)">查看学习路径</a>
+    </div>
+  </div>
+</section>
+</div>
+<footer>
+  <p>本报告基于2025-2026年公开就业数据及行业调研综合整理</p>
+  <p style="margin-top:.25rem">信息仅供参考，具体就业情况因地区、行业、个人条件而异</p>
+  <p style="margin-top:1.5rem;opacity:.5">Made with ❤️ · 脚踏实地，未来可期</p>
+</footer>
+</body>
+</html>

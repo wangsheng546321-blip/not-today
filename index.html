@@ -1,0 +1,406 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CS2 传奇人物 | 永远的传奇</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="CS2 传奇人物">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-text">LEGEND<span class="brand-accent">S</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" data-nav-toggle>
+        <i data-lucide="menu"></i>
+      </button>
+      <nav class="main-nav" data-nav>
+        <a href="#players">传奇选手</a>
+        <a href="#stats">巅峰数据</a>
+        <a href="#history">传奇之路</a>
+        <a href="#legacy">不朽传承</a>
+        <a href="travel-bag-guide.html" style="color:var(--gold);font-weight:900;">🎒 旅行包指南</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="hero" aria-label="CS2 传奇人物">
+        <div class="hero-media" role="img" aria-label="CS2 游戏场景"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-bg-particles" data-particles></div>
+        <div class="hero-content">
+          <p class="eyebrow">COUNTER-STRIKE 2 · 传奇永不褪色</p>
+          <h1>
+            <span class="hero-title-line">传奇人物</span>
+            <span class="hero-title-sub">THE LEGENDS OF CS</span>
+          </h1>
+          <p class="hero-copy">从 1.6 到 CS:GO，再到 CS2，一代代选手用鼠标和汗水书写了电竞史上最激昂的篇章。他们不仅是冠军，更是一个时代的象征。</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#players"><i data-lucide="users"></i>探索传奇</a>
+            <a class="btn secondary" href="#stats"><i data-lucide="bar-chart-3"></i>巅峰数据</a>
+          </div>
+        </div>
+        <aside class="hero-stats-bar" aria-label="传奇数据速览">
+          <div><span>收录传奇</span><strong>12</strong></div>
+          <div><span>Major 冠军</span><strong>28</strong></div>
+          <div><span>历史 MVP</span><strong>36</strong></div>
+          <div><span>纵横年份</span><strong>25+</strong></div>
+        </aside>
+      </section>
+      <section class="players-band" id="players">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">THE GREATS</p>
+              <h2>改变游戏的传奇选手</h2>
+            </div>
+            <div class="filter-bar">
+              <button class="filter-btn active" data-filter="all">全部</button>
+              <button class="filter-btn" data-filter="awp">狙击手</button>
+              <button class="filter-btn" data-filter="rifler">步枪手</button>
+              <button class="filter-btn" data-filter="ig">指挥/突破</button>
+            </div>
+          </div>
+          <div class="players-grid" data-players-grid>
+            <article class="player-card" data-category="awp">
+              <div class="player-img">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=85" alt="s1mple" loading="lazy" />
+                <div class="player-flag">🇺🇦</div>
+                <div class="player-rank">#1</div>
+              </div>
+              <div class="player-info">
+                <div class="player-tags"><span class="tag awp">AWP</span><span class="tag goat">GOAT</span></div>
+                <h3>s1mple</h3>
+                <p class="player-name">Oleksandr Kostyliev</p>
+                <p class="player-team">Natus Vincere</p>
+                <div class="player-stats"><div><span>Rating</span><strong>1.25</strong></div><div><span>Major MVP</span><strong>2</strong></div><div><span>HLTV #1</span><strong>4×</strong></div></div>
+                <p class="player-desc">被公认为 CS:GO 历史最佳选手，以无解的瞄准和惊人的个人能力统治赛场。</p>
+              </div>
+            </article>
+            <article class="player-card" data-category="awp">
+              <div class="player-img">
+                <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=85" alt="ZywOo" loading="lazy" />
+                <div class="player-flag">🇫🇷</div>
+                <div class="player-rank">#2</div>
+              </div>
+              <div class="player-info">
+                <div class="player-tags"><span class="tag awp">AWP</span><span class="tag elite">传奇</span></div>
+                <h3>ZywOo</h3>
+                <p class="player-name">Mathieu Herbaut</p>
+                <p class="player-team">Team Vitality</p>
+                <div class="player-stats"><div><span>Rating</span><strong>1.28</strong></div><div><span>Major MVP</span><strong>1</strong></div><div><span>HLTV #1</span><strong>4×</strong></div></div>
+                <p class="player-desc">法神降临，以无与伦比的稳定性和残局处理能力成为新时代的代表人物。</p>
+              </div>
+            </article>
+            <article class="player-card" data-category="awp">
+              <div class="player-img">
+                <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=800&q=85" alt="device" loading="lazy" />
+                <div class="player-flag">🇩🇰</div>
+                <div class="player-rank">#3</div>
+              </div>
+              <div class="player-info">
+                <div class="player-tags"><span class="tag awp">AWP</span><span class="tag champ">冠军</span></div>
+                <h3>device</h3>
+                <p class="player-name">Nicolai Reedtz</p>
+                <p class="player-team">Astralis</p>
+                <div class="player-stats"><div><span>Rating</span><strong>1.18</strong></div><div><span>Major 冠军</span><strong>4×</strong></div><div><span>Major MVP</span><strong>4×</strong></div></div>
+                <p class="player-desc">丹麦王朝的绝对核心，四次 Major 冠军得主，冷静与精准的代名词。</p>
+              </div>
+            </article>
+            <article class="player-card" data-category="rifler">
+              <div class="player-img">
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=85" alt="NiKo" loading="lazy" />
+                <div class="player-flag">🇧🇦</div>
+                <div class="player-rank">#4</div>
+              </div>
+              <div class="player-info">
+                <div class="player-tags"><span class="tag rifle">步枪</span><span class="tag elite">传奇</span></div>
+                <h3>NiKo</h3>
+                <p class="player-name">Nikola Kovač</p>
+                <p class="player-team">G2 Esports</p>
+                <div class="player-stats"><div><span>Rating</span><strong>1.20</strong></div><div><span>HLTV TOP5</span><strong>7×</strong></div><div><span>KPR</span><strong>0.80</strong></div></div>
+                <p class="player-desc">波黑天才，步枪机械般的精准度令人叹为观止，无冕之王却依然是传奇。</p>
+              </div>
+            </article>
+            <article class="player-card" data-category="rifler">
+              <div class="player-img">
+                <img src="https://images.unsplash.com/photo-1560253023-3ec5d442959f?auto=format&fit=crop&w=800&q=85" alt="coldzera" loading="lazy" />
+                <div class="player-flag">🇧🇷</div>
+                <div class="player-rank">#5</div>
+              </div>
+              <div class="player-info">
+                <div class="player-tags"><span class="tag rifle">步枪</span><span class="tag champ">冠军</span></div>
+                <h3>coldzera</h3>
+                <p class="player-name">Marcelo David</p>
+                <p class="player-team">SK / FURIA</p>
+                <div class="player-stats"><div><span>Rating</span><strong>1.18</strong></div><div><span>Major MVP</span><strong>2×</strong></div><div><span>HLTV #1</span><strong>2×</strong></div></div>
+                <p class="player-desc">巴西 CS 的旗帜人物，两次 Major 冠军和 MVP，标志性四杀永载史册。</p>
+              </div>
+            </article>
+            <article class="player-card" data-category="rifler">
+              <div class="player-img">
+                <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=85" alt="f0rest" loading="lazy" />
+                <div class="player-flag">🇸🇪</div>
+                <div class="player-rank">#6</div>
+              </div>
+              <div class="player-info">
+                <div class="player-tags"><span class="tag rifle">步枪</span><span class="tag goat">活传奇</span></div>
+                <h3>f0rest</h3>
+                <p class="player-name">Patrik Lindberg</p>
+                <p class="player-team">NiP / Fnatic</p>
+                <div class="player-stats"><div><span>生涯跨度</span><strong>20年</strong></div><div><span>Major 冠军</span><strong>1</strong></div><div><span>HLTV #1</span><strong>1×</strong></div></div>
+                <p class="player-desc">从 1.6 到 CS2 横跨二十载的活化石，瑞典 CS 黄金时代的象征。</p>
+              </div>
+            </article>
+            <article class="player-card" data-category="ig">
+              <div class="player-img">
+                <img src="https://images.unsplash.com/photo-1611996575749-79a3a250f1f1?auto=format&fit=crop&w=800&q=85" alt="GeT_RiGhT" loading="lazy" />
+                <div class="player-flag">🇸🇪</div>
+                <div class="player-rank">#7</div>
+              </div>
+              <div class="player-info">
+                <div class="player-tags"><span class="tag rifle">步枪</span><span class="tag goat">传奇</span></div>
+                <h3>GeT_RiGhT</h3>
+                <p class="player-name">Christopher Alesund</p>
+                <p class="player-team">Ninjas in Pyjamas</p>
+                <div class="player-stats"><div><span>Rating</span><strong>1.13</strong></div><div><span>87连胜</span><strong>纪录</strong></div><div><span>HLTV #1</span><strong>1×</strong></div></div>
+                <p class="player-desc">NiP 87 连胜神话的缔造者之一，定义了早期 CS:GO 的比赛方式。</p>
+              </div>
+            </article>
+            <article class="player-card" data-category="rifler">
+              <div class="player-img">
+                <img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=800&q=85" alt="shox" loading="lazy" />
+                <div class="player-flag">🇫🇷</div>
+                <div class="player-rank">#8</div>
+              </div>
+              <div class="player-info">
+                <div class="player-tags"><span class="tag rifle">步枪</span><span class="tag elite">传奇</span></div>
+                <h3>shox</h3>
+                <p class="player-name">Richard Papillon</p>
+                <p class="player-team">G2 / Vitality</p>
+                <div class="player-stats"><div><span>Rating</span><strong>1.11</strong></div><div><span>Major 冠军</span><strong>1</strong></div><div><span>HLTV TOP20</span><strong>9×</strong></div></div>
+                <p class="player-desc">法国 CS 的天才少年，以灵性枪法和残局嗅觉闻名于世。</p>
+              </div>
+            </article>
+            <article class="player-card" data-category="awp">
+              <div class="player-img">
+                <img src="https://images.unsplash.com/photo-1598550474460-5840c2e4225a?auto=format&fit=crop&w=800&q=85" alt="kennyS" loading="lazy" />
+                <div class="player-flag">🇫🇷</div>
+                <div class="player-rank">#9</div>
+              </div>
+              <div class="player-info">
+                <div class="player-tags"><span class="tag awp">AWP</span><span class="tag elite">传奇</span></div>
+                <h3>kennyS</h3>
+                <p class="player-name">Kenny Schrub</p>
+                <p class="player-team">Envy / G2</p>
+                <div class="player-stats"><div><span>Major MVP</span><strong>1</strong></div><div><span>巅峰 Rating</span><strong>1.22</strong></div><div><span>HLTV TOP20</span><strong>6×</strong></div></div>
+                <p class="player-desc">史上最具观赏性的狙击手，快如闪电的 AWP 曾让整个世界为之疯狂。</p>
+              </div>
+            </article>
+            <article class="player-card" data-category="ig">
+              <div class="player-img">
+                <img src="https://images.unsplash.com/photo-1609951633655-6f86ffa97b70?auto=format&fit=crop&w=800&q=85" alt="olofmeister" loading="lazy" />
+                <div class="player-flag">🇸🇪</div>
+                <div class="player-rank">#10</div>
+              </div>
+              <div class="player-info">
+                <div class="player-tags"><span class="tag rifle">步枪</span><span class="tag champ">冠军</span></div>
+                <h3>olofmeister</h3>
+                <p class="player-name">Olof Kajbjer</p>
+                <p class="player-team">Fnatic</p>
+                <div class="player-stats"><div><span>Major 冠军</span><strong>2</strong></div><div><span>HLTV #1</span><strong>1×</strong></div><div><span>Major MVP</span><strong>1</strong></div></div>
+                <p class="player-desc">Fnatic 王朝的核心，olofboost 名场面创造者，全能战士典范。</p>
+              </div>
+            </article>
+            <article class="player-card" data-category="rifler">
+              <div class="player-img">
+                <img src="https://images.unsplash.com/photo-1593113630400-ea4288922497?auto=format&fit=crop&w=800&q=85" alt="dupreeh" loading="lazy" />
+                <div class="player-flag">🇩🇰</div>
+                <div class="player-rank">#11</div>
+              </div>
+              <div class="player-info">
+                <div class="player-tags"><span class="tag rifle">步枪</span><span class="tag champ">冠军</span></div>
+                <h3>dupreeh</h3>
+                <p class="player-name">Peter Rasmussen</p>
+                <p class="player-team">Astralis</p>
+                <div class="player-stats"><div><span>Major 冠军</span><strong>5×</strong></div><div><span>Major 出场</span><strong>20+</strong></div><div><span>Rating</span><strong>1.10</strong></div></div>
+                <p class="player-desc">史上最多 Major 冠军的选手，Astralis 王朝不可或缺的尖刀。</p>
+              </div>
+            </article>
+            <article class="player-card" data-category="awp">
+              <div class="player-img">
+                <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=85" alt="GuardiaN" loading="lazy" />
+                <div class="player-flag">🇸🇠</div>
+                <div class="player-rank">#12</div>
+              </div>
+              <div class="player-info">
+                <div class="player-tags"><span class="tag awp">AWP</span><span class="tag elite">传奇</span></div>
+                <h3>GuardiaN</h3>
+                <p class="player-name">Ladislav Kovács</p>
+                <p class="player-team">NaVi / FaZe</p>
+                <div class="player-stats"><div><span>Major 亚军</span><strong>3×</strong></div><div><span>巅峰 Rating</span><strong>1.18</strong></div><div><span>HLTV TOP20</span><strong>6×</strong></div></div>
+                <p class="player-desc">斯洛伐克传奇狙击手，三次闯入 Major 决赛虽败犹荣。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="stats-band" id="stats">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="section-kicker">BY THE NUMBERS</p>
+            <h2>巅峰数据对比</h2>
+          </div>
+          <div class="stats-showcase">
+            <div class="stats-chart" data-stats-chart>
+              <div class="stat-bar-group">
+                <div class="stat-bar-label"><span>s1mple</span><span class="stat-val">1.25</span></div>
+                <div class="stat-bar-track"><div class="stat-bar-fill s1mple" style="width:96%"></div></div>
+              </div>
+              <div class="stat-bar-group">
+                <div class="stat-bar-label"><span>ZywOo</span><span class="stat-val">1.28</span></div>
+                <div class="stat-bar-track"><div class="stat-bar-fill zywoo" style="width:98%"></div></div>
+              </div>
+              <div class="stat-bar-group">
+                <div class="stat-bar-label"><span>device</span><span class="stat-val">1.18</span></div>
+                <div class="stat-bar-track"><div class="stat-bar-fill device" style="width:91%"></div></div>
+              </div>
+              <div class="stat-bar-group">
+                <div class="stat-bar-label"><span>NiKo</span><span class="stat-val">1.20</span></div>
+                <div class="stat-bar-track"><div class="stat-bar-fill niko" style="width:92%"></div></div>
+              </div>
+              <div class="stat-bar-group">
+                <div class="stat-bar-label"><span>coldzera</span><span class="stat-val">1.18</span></div>
+                <div class="stat-bar-track"><div class="stat-bar-fill coldzera" style="width:91%"></div></div>
+              </div>
+            </div>
+            <div class="stats-highlights">
+              <article class="highlight-card">
+                <i data-lucide="trophy"></i>
+                <h3>Major 冠军</h3>
+                <p class="highlight-num">dupreeh <strong>5</strong></p>
+                <p>Major 冠军数量历史第一</p>
+              </article>
+              <article class="highlight-card">
+                <i data-lucide="trending-up"></i>
+                <h3>最高 Rating</h3>
+                <p class="highlight-num">ZywOo <strong>1.28</strong></p>
+                <p>职业生涯平均 Rating 最高</p>
+              </article>
+              <article class="highlight-card">
+                <i data-lucide="calendar"></i>
+                <h3>最长生涯</h3>
+                <p class="highlight-num">f0rest <strong>20年</strong></p>
+                <p>跨越三个 CS 时代的活化石</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="history-band" id="history">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="section-kicker">THROUGH THE AGES</p>
+            <h2>传奇之路</h2>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-marker" data-year="2001"><span>2001</span></div>
+              <div class="timeline-content">
+                <h3>Counter-Strike 诞生</h3>
+                <p>从 Half-Life 的 Mod 成长为世界上最伟大的 FPS 游戏，电竞的黎明从此开始。</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-marker" data-year="2012"><span>2012</span></div>
+              <div class="timeline-content">
+                <h3>CS:GO 问世 · NiP 王朝</h3>
+                <p>CS:GO 正式发布。瑞典传奇 NiP 创下 87 连胜的不朽纪录，f0rest 与 GeT_RiGhT 成为初代传奇。</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-marker" data-year="2015"><span>2015</span></div>
+              <div class="timeline-content">
+                <h3>Fnatic 时代 · olofboost</h3>
+                <p>olofmeister 带领 Fnatic 连夺两届 Major，olofboost 名场面成为 CS 史上最经典瞬间。</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-marker" data-year="2016"><span>2016</span></div>
+              <div class="timeline-content">
+                <h3>巴西荣耀 · coldzera 巅峰</h3>
+                <p>coldzera 率领 Luminosity/SK 巴西王朝连夺两届 Major，MLG Columbus 上的跳狙四杀震惊世界。</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-marker" data-year="2018"><span>2018</span></div>
+              <div class="timeline-content">
+                <h3>Astralis 王朝 · device 登顶</h3>
+                <p>丹麦机器 Astralis 建立 CS 史上最伟大的王朝，device 三夺 Major MVP 奠定 GOAT 地位。</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-marker" data-year="2021"><span>2021</span></div>
+              <div class="timeline-content">
+                <h3>s1mple 登神 · 终极 GOAT</h3>
+                <p>s1mple 率领 NaVi 以不败之姿赢下 PGL Stockholm Major，加冕为历史最佳选手。</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-marker" data-year="2023"><span>2023</span></div>
+              <div class="timeline-content">
+                <h3>CS2 新时代 · ZywOo 接棒</h3>
+                <p>Counter-Strike 2 正式上线。ZywOo 问鼎 BLAST Paris Major，法国天才接过传奇火炬。</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-marker" data-year="2024+"><span>今</span></div>
+              <div class="timeline-content">
+                <h3>传奇永不落幕</h3>
+                <p>新老交替，传奇不朽。每一位选手的故事都激励着下一个天才走上这条荣耀之路。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="legacy-band" id="legacy">
+        <div class="section-inner legacy-layout">
+          <div class="legacy-quote">
+            <p class="section-kicker">ETERNAL LEGACY</p>
+            <blockquote>
+              <p>“Counter-Strike 不仅仅是一个游戏。它是一代人的青春，是无数个不眠之夜的呐喊，是键盘和鼠标碰撞出的梦想。这些传奇选手用他们的天赋和努力，让这个游戏成为了永恒的经典。”</p>
+            </blockquote>
+            <div class="legacy-badges">
+              <div class="badge"><i data-lucide="crosshair"></i><span>精准 · 瞄准</span></div>
+              <div class="badge"><i data-lucide="zap"></i><span>速度 · 反应</span></div>
+              <div class="badge"><i data-lucide="heart"></i><span>热爱 · 传承</span></div>
+            </div>
+          </div>
+          <div class="legacy-gallery">
+            <div class="legacy-img main">
+              <img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=600&q=85" alt="CS2 游戏场景" loading="lazy" />
+              <div class="legacy-img-overlay"><span>⚡ 传奇永不褪色</span></div>
+            </div>
+            <div class="legacy-img secondary">
+              <img src="https://images.unsplash.com/photo-1603302576837-37561b5b0e80?auto=format&fit=crop&w=600&q=85" alt="电竞舞台" loading="lazy" />
+            </div>
+            <div class="legacy-img secondary">
+              <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=600&q=85" alt="电竞选手" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="section-inner footer-layout">
+        <div class="footer-brand"><span class="brand-icon">⚡</span><span>LEGENDS</span></div>
+        <p class="footer-copy">献给所有热爱 Counter-Strike 的玩家。传奇属于每一个在赛场上拼搏的人。</p>
+        <div class="footer-links"><span>#CS2</span><span>#CounterStrike</span><span>#Esports</span></div>
+      </div>
+    </footer>
+  </body>
+</html>

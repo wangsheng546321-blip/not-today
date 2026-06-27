@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>???? ? ????</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:"Noto Sans SC",sans-serif;background:#0a0a0f;color:#e0e0e0;overflow-x:hidden;min-height:100vh}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#0a0a0f}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#c8aa6e,#8b6914);border-radius:4px}
+.gold{background:linear-gradient(135deg,#f7e05e,#c8aa6e,#8b6914,#f7e05e);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:goldShift 4s ease infinite}
+@keyframes goldShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 5%;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(200,170,110,.2);transition:all .3s}
+nav.scrolled{background:rgba(10,10,15,.95);box-shadow:0 4px 30px rgba(0,0,0,.5)}
+.nav-logo{display:flex;align-items:center;gap:12px;font-family:Orbitron,sans-serif;font-weight:900;font-size:1.4rem;letter-spacing:2px;color:#e0e0e0}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:#a0a0b0;text-decoration:none;font-size:.9rem;font-weight:500;transition:all .3s;position:relative;padding:4px 0}
+.nav-links a::after{content:"";position:absolute;bottom:-2px;left:0;width:0;height:2px;background:linear-gradient(90deg,#c8aa6e,#f7e05e);transition:width .3s}
+.nav-links a:hover{color:#f7e05e}
+.nav-links a:hover::after{width:100%}
+.nav-toggle{display:none;background:none;border:none;color:#c8aa6e;font-size:1.5rem;cursor:pointer}
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem}
+.hero-badge{display:inline-block;padding:6px 20px;border:1px solid rgba(200,170,110,.4);border-radius:50px;font-size:.8rem;letter-spacing:3px;color:#c8aa6e;margin-bottom:1.5rem;text-transform:uppercase;background:rgba(200,170,110,.08)}
+.hero h1 .gold{font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(2.5rem,8vw,6rem);line-height:1.1}
+.hero h1 .gold:last-child{font-size:clamp(1.2rem,3vw,2.5rem);margin-top:.5rem}
+.hero p{font-size:clamp(1rem,2vw,1.3rem);color:#9090a0;max-width:700px;margin-bottom:2.5rem;line-height:1.8;font-weight:300}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 36px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.95rem;transition:all .3s;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,#c8aa6e,#8b6914);color:#0a0a0f;border:none;box-shadow:0 4px 20px rgba(200,170,110,.3)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(200,170,110,.5)}
+.btn-outline{border:1px solid rgba(200,170,110,.5);color:#c8aa6e;background:transparent}
+.btn-outline:hover{background:rgba(200,170,110,.1);border-color:#f7e05e}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#606070;font-size:.75rem;letter-spacing:2px;animation:bounce 2s infinite}
+@keyframes bounce{0%,20%,50%,80%,100%{transform:translateX(-50%) translateY(0)}40%{transform:translateX(-50%) translateY(-12px)}60%{transform:translateX(-50%) translateY(-6px)}}
+.section{position:relative;z-index:1;padding:5rem 5%;max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:3.5rem}
+.section-tag{display:inline-block;padding:4px 16px;background:rgba(200,170,110,.1);border:1px solid rgba(200,170,110,.2);border-radius:50px;font-size:.75rem;color:#c8aa6e;letter-spacing:2px;margin-bottom:1rem;text-transform:uppercase}
+.section h2{font-family:Orbitron,sans-serif;font-weight:700;font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:1rem;text-align:center;color:#e0e0e0}
+.section-desc{color:#707080;max-width:600px;margin:0 auto;line-height:1.8;font-size:.95rem;text-align:center}
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2.5rem}
+.filter-btn{padding:8px 20px;border:1px solid rgba(200,170,110,.2);border-radius:50px;background:transparent;color:#9090a0;font-size:.85rem;cursor:pointer;transition:all .3s;font-family:inherit}
+.filter-btn:hover,.filter-btn.active{background:linear-gradient(135deg,#c8aa6e,#8b6914);color:#0a0a0f;border-color:transparent;font-weight:700}
+.players-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+.player-card{background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid rgba(200,170,110,.1);border-radius:16px;overflow:hidden;transition:all .4s;cursor:pointer;position:relative}
+.player-card:hover{transform:translateY(-8px);border-color:rgba(200,170,110,.4);box-shadow:0 20px 60px rgba(200,170,110,.15)}
+.player-card-image{position:relative;height:200px;overflow:hidden;background:linear-gradient(135deg,#1a1a2e,#16213e)}
+.player-card-image img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.player-card:hover .player-card-image img{transform:scale(1.08)}
+.player-card-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,transparent 40%,rgba(10,10,15,.95))}
+.player-card-role{position:absolute;bottom:12px;left:12px;padding:4px 12px;border-radius:50px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;border:1px solid rgba(255,255,255,.2)}
+.player-card-body{padding:1.2rem 1.2rem 1.5rem}
+.player-card-name{font-family:Orbitron,sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:4px}
+.player-card-realname{font-size:.8rem;color:#707080;margin-bottom:8px}
+.player-card-tags{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.player-card-tag{padding:2px 10px;border-radius:50px;font-size:.65rem;font-weight:600;text-transform:uppercase}
+.player-card-desc{font-size:.85rem;color:#808090;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.player-card-stats{display:flex;gap:1rem;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.05)}
+.player-stat{text-align:center}
+.player-stat-value{font-family:Orbitron,sans-serif;font-size:1rem;font-weight:700;color:#c8aa6e}
+.player-stat-label{font-size:.65rem;color:#606070;text-transform:uppercase;letter-spacing:1px}
+.role-top{background:rgba(200,170,110,.2);border-color:rgba(200,170,110,.4);color:#c8aa6e}
+.role-jungle{background:rgba(0,200,83,.15);border-color:rgba(0,200,83,.3);color:#00c853}
+.role-mid{background:rgba(41,121,255,.15);border-color:rgba(41,121,255,.3);color:#2979ff}
+.role-bot{background:rgba(255,64,129,.15);border-color:rgba(255,64,129,.3);color:#ff4081}
+.role-support{background:rgba(255,171,0,.15);border-color:rgba(255,171,0,.3);color:#ffab00}
+.tag-legend{background:linear-gradient(135deg,#ff4081,#c8aa6e);color:#fff}
+.timeline{position:relative;padding:2rem 0}
+.timeline::before{content:"";position:absolute;left:50%;transform:translateX(-50%);width:2px;height:100%;background:linear-gradient(180deg,transparent,#c8aa6e 20%,#c8aa6e 80%,transparent);top:0}
+.timeline-item{display:flex;align-items:flex-start;margin-bottom:2.5rem;position:relative}
+.timeline-item:nth-child(odd){flex-direction:row-reverse}
+.timeline-item-content{width:45%;padding:1.5rem;background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid rgba(200,170,110,.1);border-radius:12px;transition:all .3s}
+.timeline-item-content:hover{transform:translateY(-4px);border-color:rgba(200,170,110,.3);box-shadow:0 8px 30px rgba(200,170,110,.1)}
+.timeline-item:nth-child(odd) .timeline-item-content{text-align:right}
+.timeline-dot{position:absolute;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#c8aa6e,#8b6914);border:3px solid #0a0a0f;z-index:2;box-shadow:0 0 20px rgba(200,170,110,.4);top:2rem}
+.timeline-year{font-family:Orbitron,sans-serif;font-size:.8rem;font-weight:700;color:#c8aa6e;letter-spacing:1px;margin-bottom:6px}
+.timeline-title{font-weight:700;font-size:1rem;margin-bottom:4px;color:#e0e0e0}
+.timeline-desc{font-size:.85rem;color:#808090;line-height:1.6}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:2rem}
+.stat-card{text-align:center;padding:2rem 1rem;background:linear-gradient(145deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border:1px solid rgba(200,170,110,.1);border-radius:16px;transition:all .3s}
+.stat-card:hover{transform:translateY(-4px);border-color:rgba(200,170,110,.3)}
+.stat-number{font-family:Orbitron,sans-serif;font-size:2.5rem;font-weight:900;background:linear-gradient(135deg,#f7e05e,#c8aa6e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;margin-bottom:4px}
+.stat-label{font-size:.85rem;color:#808090;font-weight:300}
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:2000;align-items:center;justify-content:center;padding:2rem}
+.modal-overlay.active{display:flex}
+.modal{background:linear-gradient(145deg,#12121a,#1a1a2e);border:1px solid rgba(200,170,110,.2);border-radius:20px;max-width:700px;width:100%;max-height:90vh;overflow-y:auto;padding:2.5rem;position:relative;animation:modalIn .3s ease}
+@keyframes modalIn{from{transform:scale(.9) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:#606070;font-size:1.5rem;cursor:pointer;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;transition:color .3s}
+.modal-close:hover{color:#f7e05e;background:rgba(255,255,255,.05)}
+.modal-header{display:flex;gap:1.5rem;align-items:center;margin-bottom:1.5rem}
+.modal-avatar{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #c8aa6e;box-shadow:0 0 30px rgba(200,170,110,.2)}
+.modal-info h3{font-family:Orbitron,sans-serif;font-size:1.5rem;margin-bottom:2px;color:#e0e0e0}
+.modal-info .modal-realname{color:#808090;font-size:.9rem}
+.modal-info .modal-role{display:inline-block;margin-top:6px;padding:3px 12px;border-radius:50px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.modal-body p{color:#b0b0c0;line-height:1.8;margin-bottom:1rem;font-size:.95rem}
+.modal-achievements h4{font-family:Orbitron,sans-serif;font-size:.95rem;color:#c8aa6e;margin-bottom:.8rem;letter-spacing:1px}
+.modal-achievements ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modal-achievements li{display:flex;align-items:center;gap:8px;font-size:.85rem;color:#a0a0b0;padding:6px 10px;background:rgba(255,255,255,.03);border-radius:8px}
+.modal-achievements li i{color:#c8aa6e;font-size:.8rem}
+.quote-section{position:relative;z-index:1;padding:5rem 5%;text-align:center;background:linear-gradient(180deg,transparent,rgba(200,170,110,.05),transparent)}
+.quote-block{max-width:700px;margin:0 auto}
+.quote-icon{font-size:3rem;color:rgba(200,170,110,.2);margin-bottom:1rem}
+.quote-text{font-size:clamp(1rem,2.5vw,1.4rem);font-weight:300;line-height:1.8;color:#c0c0d0;font-style:italic}
+.quote-author{font-family:Orbitron,sans-serif;font-size:.85rem;color:#c8aa6e;margin-top:1.5rem;letter-spacing:2px}
+footer{position:relative;z-index:1;text-align:center;padding:2rem 5%;border-top:1px solid rgba(200,170,110,.1);color:#606070;font-size:.8rem}
+#particles-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.glow-orb{position:fixed;width:400px;height:400px;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px);opacity:.08;animation:orbFloat 20s ease infinite;background:radial-gradient(circle,#c8aa6e,transparent)}
+.glow-orb-1{top:-200px;right:-100px;animation-delay:0s}
+.glow-orb-2{bottom:-200px;left:-100px;animation-delay:-7s;background:radial-gradient(circle,#2979ff,transparent)}
+.glow-orb-3{top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:-14s;background:radial-gradient(circle,#ff4081,transparent)}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(30px,-30px) scale(1.1)}50%{transform:translate(-20px,20px) scale(.9)}75%{transform:translate(20px,30px) scale(1.05)}}
+.reveal{opacity:0;transform:translateY(30px);transition:all .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:768px){nav{padding:.8rem 5%}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(10,10,15,.95);padding:1rem;gap:0;border-bottom:1px solid rgba(200,170,110,.2)}.nav-links.open{display:flex}.nav-links li{text-align:center;padding:.8rem 0}.nav-toggle{display:block}.timeline::before{left:20px}.timeline-item,.timeline-item:nth-child(odd){flex-direction:row!important}.timeline-item-content{width:calc(100% - 50px)!important;margin-left:auto!important;text-align:left!important}.timeline-dot{left:20px!important;top:1.5rem}.modal-header{flex-direction:column;text-align:center}.modal-achievements ul{grid-template-columns:1fr}}
+@media(max-width:480px){.section{padding:3rem 5%}.players-grid{grid-template-columns:1fr}.hero-btns{flex-direction:column;align-items:center}.stats-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="glow-orb glow-orb-1"></div>
+<div class="glow-orb glow-orb-2"></div>
+<div class="glow-orb glow-orb-3"></div>
+<canvas id="particles-canvas"></canvas>
+<nav id="navbar">
+  <div class="nav-logo"><i class="fas fa-crown" style="color:#c8aa6e;font-size:1.4rem"></i><span>LEGEND<span class="gold">S</span></span></div>
+  <button class="nav-toggle" onclick="toggleNav()"><i class="fas fa-bars"></i></button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero" onclick="closeNav()">??</a></li>
+    <li><a href="#players" onclick="closeNav()">????</a></li>
+    <li><a href="#timeline" onclick="closeNav()">?????</a></li>
+    <li><a href="#stats" onclick="closeNav()">????</a></li>
+    <li><a href="#quote" onclick="closeNav()">????</a></li>
+  </ul>
+</nav>
+<section class="hero" id="hero">
+  <div class="hero-badge">&#10026; ????</div>
+  <h1>
+    <span class="gold">LEAGUE OF LEGENDS</span>
+    <span class="gold">? ? ? ?</span>
+  </h1>
+  <p>??????????? &#8212; ??????????????????<br>???????????????????????</p>
+  <div class="hero-btns">
+    <a href="#players" class="btn btn-primary"><i class="fas fa-chevron-right"></i> ????</a>
+    <a href="#timeline" class="btn btn-outline"><i class="fas fa-clock"></i> ???</a>
+  </div>
+  <div class="hero-scroll">
+    <span>????</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+<section class="section" id="players">
+  <div class="section-header reveal">
+    <div class="section-tag">&#10026; ????</div>
+    <h2>?? <span class="gold">??</span></h2>
+    <p class="section-desc">????????????????????</p>
+  </div>
+  <div class="filter-bar reveal">
+    <button class="filter-btn active" data-filter="all">??</button>
+    <button class="filter-btn" data-filter="top">??</button>
+    <button class="filter-btn" data-filter="jungle">??</button>
+    <button class="filter-btn" data-filter="mid">??</button>
+    <button class="filter-btn" data-filter="bot">ADC</button>
+    <button class="filter-btn" data-filter="support">??</button>
+  </div>
+  <div class="players-grid" id="playersGrid"></div>
+</section>
+<section class="section" id="timeline">
+  <div class="section-header reveal">
+    <div class="section-tag">&#10026; ????</div>
+    <h2>?? <span class="gold">???</span></h2>
+    <p class="section-desc">?????????????????????</p>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-item-content">
+        <div class="timeline-year">2013</div>
+        <div class="timeline-title">Faker ????</div>
+        <div class="timeline-desc">17??Faker????????????????S?????????SKT??????</div>
+      </div>
+      <div class="timeline-dot"></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-item-content">
+        <div class="timeline-year">2015</div>
+        <div class="timeline-title">SKT ???? ????</div>
+        <div class="timeline-desc">SKT??????????????Faker?Bengi??????????</div>
+      </div>
+      <div class="timeline-dot"></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-item-content">
+        <div class="timeline-year">2016</div>
+        <div class="timeline-title">ROX vs SKT ????BO5</div>
+        <div class="timeline-desc">??????????Pray????????????????????????BO5?</div>
+      </div>
+      <div class="timeline-dot"></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-item-content">
+        <div class="timeline-year">2017</div>
+        <div class="timeline-title">SSG ?? Faker ????</div>
+        <div class="timeline-desc">SSG 3-0??SKT?Faker??????????????????????????</div>
+      </div>
+      <div class="timeline-dot"></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-item-content">
+        <div class="timeline-year">2018</div>
+        <div class="timeline-title">iG ???? ????</div>
+        <div class="timeline-desc">iG?LPL????S????TheShy???????JackeyLove???????LPL?????</div>
+      </div>
+      <div class="timeline-dot"></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-item-content">
+        <div class="timeline-year">2019</div>
+        <div class="timeline-title">FPX ???? Doinb ???</div>
+        <div class="timeline-desc">Doinb??FPX?????????????????????????????</div>
+      </div>
+      <div class="timeline-dot"></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-item-content">
+        <div class="timeline-year">2020</div>
+        <div class="timeline-title">DWG ???? ShowMaker ???</div>
+        <div class="timeline-desc">DWG????????ShowMaker??LCK???????LCK?????</div>
+      </div>
+      <div class="timeline-dot"></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-item-content">
+        <div class="timeline-year">2022</div>
+        <div class="timeline-title">Deft ???? ????</div>
+        <div class="timeline-desc">DRX????????T1????????????????????</div>
+      </div>
+      <div class="timeline-dot"></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-item-content">
+        <div class="timeline-year">2023</div>
+        <div class="timeline-title">Faker ??? ????</div>
+        <div class="timeline-desc">Faker?????????S?????????????????</div>
+      </div>
+      <div class="timeline-dot"></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="stats">
+  <div class="section-header reveal">
+    <div class="section-tag">&#10026; ????</div>
+    <h2>?? <span class="gold">??</span></h2>
+    <p class="section-desc">?????????????</p>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card reveal"><span class="stat-number" data-target="14">0</span><span class="stat-label">???????</span></div>
+    <div class="stat-card reveal"><span class="stat-number" data-target="4">0</span><span class="stat-label">Faker S???</span></div>
+    <div class="stat-card reveal"><span class="stat-number" data-target="10">0</span><span class="stat-label">S????MVP</span></div>
+    <div class="stat-card reveal"><span class="stat-number" data-target="800">0</span><span class="stat-label">????(??)</span></div>
+    <div class="stat-card reveal"><span class="stat-number" data-target="12">0</span><span class="stat-label">S?????</span></div>
+    <div class="stat-card reveal"><span class="stat-number" data-target="5">0</span><span class="stat-label">?????</span></div>
+  </div>
+</section>
+<section class="quote-section" id="quote">
+  <div class="quote-block reveal">
+    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+    <p class="quote-text">"???????????????????????????????????????????????????????????????"</p>
+    <div class="quote-author">&#8212; ?????????</div>
+  </div>
+</section>
+<footer>
+  <p>LEGENDS OF THE RIFT &copy; 2026 ????????????</p>
+  <p style="margin-top:4px;font-size:0.7rem">This is a fan tribute. Not affiliated with Riot Games.</p>
+</footer>
+<div class="modal-overlay" id="modal">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div class="modal-header">
+      <img class="modal-avatar" id="modalAvatar" src="" alt="">
+      <div class="modal-info">
+        <h3 id="modalName"></h3>
+        <div class="modal-realname" id="modalRealname"></div>
+        <span class="modal-role" id="modalRole"></span>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p id="modalBio"></p>
+      <div class="modal-achievements">
+        <h4>&#127942; ????</h4>
+        <ul id="modalAchievements"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const players=[{id:"faker",name:"Faker",realname:"Lee Sang-hyeok",role:"mid",roleCN:"??",image:"https://picsum.photos/seed/faker/400/300",tags:["??","GOAT"],tagClass:"tag-legend",stats:{championships:4,years:13},bio:"????ID?Faker????????????????????2013??17????????????????????????????????????????????????????",achievements:["S3 ???? (SKT)","S5 ???? (SKT)","S6 ???? (SKT)","S13 ???? (T1)","2x MSI ??","10x LCK ??","S6 ???MVP","LCK ?????","???????"]},{id:"uzi",name:"Uzi",realname:"Jian Zi-Hao",role:"bot",roleCN:"ADC",image:"https://picsum.photos/seed/uzi/400/300",tags:["??","ADC??"],tagClass:"tag-legend",stats:{championships:0,years:8},bio:"????ID?Uzi?LPL?????????????????????????????????????S????????????????????????????????ADC???",achievements:["2018 MSI ?? (RNG)","2018 ????? (??)","2014 S??? (SHR)","2x LPL ??","2016 ???SOLO??","LPL ?????"]},{id:"theshy",name:"TheShy",realname:"Kang Seung-lok",role:"top",roleCN:"??",image:"https://picsum.photos/seed/theshy/400/300",tags:["??","??"],tagClass:"tag-legend",stats:{championships:1,years:8},bio:"????ID?TheShy???????????2018????????????????????????????????????????Carry??????",achievements:["S8 ???? (iG)","2019 LPL ?????","2019 LPL ??MVP","LPL ????","2x LPL ????","LPL ?????"]},{id:"deft",name:"Deft",realname:"Kim Hyuk-kyu",role:"bot",roleCN:"ADC",image:"https://picsum.photos/seed/deft/400/300",tags:["??","????"],tagClass:"tag-legend",stats:{championships:1,years:10},bio:"????ID?Deft?????????2022???DRX????????T1???????????????????????????????",achievements:["S12 ???? (DRX)","2015 MSI ?? (EDG)","2x LCK ??","2x LPL ??","LCK 2000?","LPL 1000?"]},{id:"rookie",name:"Rookie",realname:"Song Eui-jin",role:"mid",roleCN:"??",image:"https://picsum.photos/seed/rookie/400/300",tags:["??","??"],tagClass:"tag-legend",stats:{championships:1,years:9},bio:"????ID?Rookie?iG??????2018????????????????????????????????????????Carry??????",achievements:["S8 ???? (iG)","2019 LPL ?????","2014 OGN ?????","2x LPL ???MVP","LPL 3000??","LPL ????"]},{id:"bengi",name:"Bengi",realname:"Bae Seong-woong",role:"jungle",roleCN:"??",image:"https://picsum.photos/seed/bengi/400/300",tags:["??","The Jungle"],tagClass:"tag-legend",stats:{championships:3,years:6},bio:"????ID?Bengi?Faker??????SKT???????????S???????????????Faker?????????????????????",achievements:["S3 ???? (SKT)","S5 ???? (SKT)","S6 ???? (SKT)","2x LCK ??","MSI ??","SKT ????"]},{id:"mata",name:"Mata",realname:"Cho Se-hyeong",role:"support",roleCN:"??",image:"https://picsum.photos/seed/mata/400/300",tags:["??","??"],tagClass:"tag-legend",stats:{championships:1,years:7},bio:"????ID?Mata????????????S????MVP??????????????????????????????????????????",achievements:["S4 ???? (SSW)","S4 ???MVP","2016 LPL ?? (RNG)","2014 OGN ?? (SSW)","2x LCK ????","2018 ?????"]},{id:"caps",name:"Caps",realname:"Rasmus Winther",role:"mid",roleCN:"??",image:"https://picsum.photos/seed/caps/400/300",tags:["??","??"],tagClass:"tag-legend",stats:{championships:0,years:8},bio:"Rasmus Winther?ID?Caps????????????????????????Fnatic?G2??S????????????????????",achievements:["2018 S??? (Fnatic)","2019 S??? (G2)","2019 MSI ?? (G2)","5x LEC ??","2x LEC MVP","???????S?????"]},{id:"ambition",name:"Ambition",realname:"Kang Chan-yong",role:"jungle",roleCN:"??",image:"https://picsum.photos/seed/ambition/400/300",tags:["??","??"],tagClass:"tag-legend",stats:{championships:1,years:8},bio:"????ID?Ambition?????????2017????3-0??Faker????????????????????????",achievements:["S7 ???? (SSG)","2x LCK ??","2012 OGN ?? (CJ)","???????","OGN ???????"]},{id:"jackeylove",name:"JackeyLove",realname:"Yu Wen-bo",role:"bot",roleCN:"ADC",image:"https://picsum.photos/seed/jackeylove/400/300",tags:["??","??"],tagClass:"tag-legend",stats:{championships:1,years:7},bio:"????ID?JackeyLove?17????????S8???????iG????????????????????????LPL??????ADC?",achievements:["S8 ???? (iG)","2020 LPL ?? (TES)","2020 MSC ??","LPL 1000?","LPL ??ADC"]},{id:"doinb",name:"Doinb",realname:"Kim Tae-sang",role:"mid",roleCN:"??",image:"https://picsum.photos/seed/doinb/400/300",tags:["??","??"],tagClass:"tag-legend",stats:{championships:1,years:8},bio:"????ID?Doinb???????????????????????????????2019???FPX????????????????",achievements:["S9 ???? (FPX)","2019 LPL ??","2019 LPL ???MVP","2x LPL ????","LPL 3000??"]},{id:"perkz",name:"Perkz",realname:"Luka Perkovic",role:"bot",roleCN:"ADC",image:"https://picsum.photos/seed/perkz/400/300",tags:["??","??"],tagClass:"tag-legend",stats:{championships:0,years:8},bio:"Luka Perkovic?ID?Perkz??????ADC?????????2019???G2??MSI?????S?????????????????",achievements:["2019 MSI ?? (G2)","2019 S??? (G2)","4x LEC ??","LEC 1000?","????ADC????"]},{id:"showmaker",name:"ShowMaker",realname:"Heo Su",role:"mid",roleCN:"??",image:"https://picsum.photos/seed/showmaker/400/300",tags:["??","??"],tagClass:"tag-legend",stats:{championships:1,years:6},bio:"Heo Su?ID?ShowMaker?2020???LCK????DWG?????????????????????????????LCK????????????",achievements:["S10 ???? (DWG)","2021 S??? (DK)","3x LCK ??","LCK ??????","LCK ????????"]}];
+const grid=document.getElementById("playersGrid");
+let currentFilter="all";
+function renderCards(filter){
+  filter=filter||"all";currentFilter=filter;
+  const filtered=filter==="all"?players:players.filter(p=>p.role===filter);
+  grid.innerHTML=filtered.map(p=>{
+    const tagsHtml=p.tags.map(t=>"<span class=\"player-card-tag "+p.tagClass+"\">"+t+"</span>").join("");
+    const desc=p.bio.length>55?p.bio.slice(0,55)+"?":p.bio;
+    return "<div class=\"player-card\" onclick=\"openModal(\""+p.id+"\")\" data-role=\""+p.role+"\"><div class=\"player-card-image\"><img src=\""+p.image+"\" alt=\""+p.name+"\" loading=\"lazy\"><div class=\"player-card-overlay\"></div><span class=\"player-card-role role-"+p.role+"\">"+p.roleCN+"</span></div><div class=\"player-card-body\"><div class=\"player-card-name gold\">"+p.name+"</div><div class=\"player-card-realname\">"+p.realname+"</div><div class=\"player-card-tags\">"+tagsHtml+"</div><div class=\"player-card-desc\">"+desc+"</div><div class=\"player-card-stats\"><div class=\"player-stat\"><div class=\"player-stat-value\">"+p.stats.championships+"</div><div class=\"player-stat-label\">S???</div></div><div class=\"player-stat\"><div class=\"player-stat-value\">"+p.stats.years+"+</div><div class=\"player-stat-label\">????</div></div></div></div></div>";
+  }).join("");
+}
+document.querySelectorAll(".filter-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    renderCards(btn.dataset.filter);
+    revealObserve();
+  });
+});
+function openModal(id){
+  const p=players.find(x=>x.id===id); if(!p)return;
+  document.getElementById("modalAvatar").src=p.image;
+  document.getElementById("modalName").textContent=p.name;
+  document.getElementById("modalRealname").textContent=p.realname;
+  const r=document.getElementById("modalRole"); r.className="modal-role role-"+p.role; r.textContent=p.roleCN;
+  document.getElementById("modalBio").textContent=p.bio;
+  document.getElementById("modalAchievements").innerHTML=p.achievements.map(a=>"<li><i class=\"fas fa-trophy\"></i> "+a+"</li>").join("");
+  document.getElementById("modal").classList.add("active");
+  document.body.style.overflow="hidden";
+}
+function closeModal(){document.getElementById("modal").classList.remove("active");document.body.style.overflow="";}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target===e.currentTarget)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+function toggleNav(){document.getElementById("navLinks").classList.toggle("open")}
+function closeNav(){document.getElementById("navLinks").classList.remove("open")}
+window.addEventListener("scroll",()=>{document.getElementById("navbar").classList.toggle("scrolled",window.scrollY>60)});
+function revealObserve(){
+  const els=document.querySelectorAll(".reveal");
+  const o=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.classList.add("visible");o.unobserve(en.target)}})},{threshold:.15});
+  els.forEach(el=>o.observe(el));
+}
+function animateCounters(){
+  document.querySelectorAll(".stat-number[data-target]").forEach(el=>{
+    const target=parseInt(el.dataset.target);
+    const duration=2000;
+    const start=performance.now();
+    function step(now){const p=Math.min((now-start)/duration,1);const e=1-Math.pow(1-p,3);el.textContent=Math.floor(e*target);if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  });
+}
+const so=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){animateCounters();so.disconnect()}})},{threshold:.5});
+document.querySelectorAll(".stats-grid").forEach(el=>so.observe(el));
+const canvas=document.getElementById("particles-canvas");
+const ctx=canvas.getContext("2d");
+let particles=[];
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+resizeCanvas();
+window.addEventListener("resize",resizeCanvas);
+class Particle{constructor(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.size=Math.random()*2+.5;this.speedX=(Math.random()-.5)*.4;this.speedY=(Math.random()-.5)*.4;this.opacity=Math.random()*.5+.1}
+update(){this.x+=this.speedX;this.y+=this.speedY;if(this.x<0)this.x=canvas.width;if(this.x>canvas.width)this.x=0;if(this.y<0)this.y=canvas.height;if(this.y>canvas.height)this.y=0}
+draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fillStyle="rgba(200,170,110,"+this.opacity+")";ctx.fill()}}
+for(let i=0;i<120;i++)particles.push(new Particle());
+function animateParticles(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{p.update();p.draw()});for(let i=0;i<particles.length;i++){for(let j=i+1;j<particles.length;j++){const dx=particles[i].x-particles[j].x;const dy=particles[i].y-particles[j].y;const dist=Math.sqrt(dx*dx+dy*dy);if(dist<120){ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.strokeStyle="rgba(200,170,110,"+(.08*(1-dist/120))+")";ctx.lineWidth=.5;ctx.stroke()}}}requestAnimationFrame(animateParticles)}
+animateParticles();
+renderCards("all");
+revealObserve();
+</script>
+</body>
+</html>
